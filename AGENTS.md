@@ -33,6 +33,11 @@ Run `vp run qa` for implementation changes. Never lower a threshold or disable
 a check to get green. A lint rule may be switched off only with a comment
 saying why, as in `vite.config.ts`.
 
+## Prompts
+
+Reusable task prompts live in `.github/prompts/`: `update-deps` walks through
+dependency, hook, and GitHub Actions upgrades.
+
 ## Learn from mistakes
 
 When a check fails, a reviewer raises a finding, or you notice a mistake in
