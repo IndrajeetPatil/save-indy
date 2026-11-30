@@ -94,3 +94,13 @@ language = "system"
 entry = "vp check --deny-warnings --continue-on-error"
 files = "\\.([cm]?[jt]sx?|json|css|html|md|ya?ml|toml)$"
 pass_filenames = false
+
+# The limits describe the whole stylesheet, so any CSS or config change
+# re-measures it.
+[[repos.hooks]]
+id = "css-quality"
+name = "CSS quality (Stylelint)"
+language = "system"
+entry = "vp run css-quality"
+files = "(\\.css|^stylelint\\.config\\.ts|^package\\.json)$"
+pass_filenames = false

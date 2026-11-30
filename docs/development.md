@@ -22,6 +22,7 @@ _Save Indy!_ is a TypeScript single-page app built with
 | Install the Git hooks                | `prek install`                     |
 | Start the dev server with hot reload | `vp dev`                           |
 | Run every check, as CI does          | `vp run qa`                        |
+| Lint the CSS for quality limits      | `vp run css-quality`               |
 | Format, lint, and type-check         | `vp check`                         |
 | Unit tests in Chromium               | `vp test`                          |
 | Build and run end-to-end tests       | `vp run test:e2e`                  |
@@ -43,6 +44,7 @@ _Save Indy!_ is a TypeScript single-page app built with
 | `src/analytics.ts`, `privacy.ts`        | Google Analytics and the privacy page entry point                                      |
 | `e2e-tests/`                            | Playwright gameplay tests and axe accessibility audits                                 |
 | `public/`                               | Icons, manifest, social image, sitemap, `llms.txt`, 404 page, and the old-URL redirect |
+| `stylelint.config.ts`                   | CSS quality rules and their measured limits                                            |
 | `scripts/render-assets.ts`              | Renders the PNG icons and social image from the game                                   |
 | `hextools/`                             | R script that renders the hex sticker logo                                             |
 | `docs/`                                 | This guide and the images the README uses                                              |
@@ -55,8 +57,8 @@ and the separate [Lighthouse workflow](../.github/workflows/lighthouse.yml):
 | Gate                       | Tool                                                                                                                                                                 |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Formatting, lint, types    | Oxfmt and type-aware Oxlint with every rule category on                                                                                                              |
-| Git hooks                  | prek: file hygiene, gitleaks, rumdl, typos, and Conventional Commit messages                                                                                         |
-| CSS code quality           | `@projectwallace/css-code-quality`: performance ≥ 90, maintainability ≥ 80, and complexity ≥ 90                                                                      |
+| Git hooks                  | prek: file hygiene, gitleaks, rumdl, typos, CSS quality, and Conventional Commit messages                                                                            |
+| CSS code quality           | Stylelint with every `@projectwallace/stylelint-plugin` rule, each limit set to the stylesheet's measured value in `stylelint.config.ts`                             |
 | Unit tests                 | Vitest in real Chromium, with 100% statement, branch, function, and line coverage                                                                                    |
 | Dead code and complexity   | Fallow                                                                                                                                                               |
 | Type coverage              | `type-coverage` at 100%                                                                                                                                              |
@@ -71,6 +73,22 @@ show actual values, limits, and samples in colour; HTML and JSON reports are
 retained as `lighthouse-reports` artifacts for 14 days, including after
 failures. Setup dependencies and the exact Node/Vite+ toolchain are cached;
 Lighthouse measurements always run afresh. No status token is needed.
+
+## CSS quality limits
+
+`stylelint.config.ts` enables every rule of
+[`@projectwallace/stylelint-plugin`](https://github.com/projectwallace/stylelint-plugin)
+as an error and sets each limit to what `src/styles.css` measures today, so
+any growth fails `vp run css-quality`. It lints the source stylesheet, because
+the reusable QA workflow runs the check before the build and source CSS has no
+hashed names or minifier output to move the numbers.
+
+- When a limit fails, first remove the cause: share a value through a custom
+  property, drop dead rules, or merge duplicates.
+
+- Raise a limit only for a deliberate design change, and say why in the pull
+  request. The average rules accept whole numbers only, so they sit at the next
+  integer above the measured value.
 
 ## Adding a question
 

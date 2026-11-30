@@ -410,6 +410,14 @@ export default defineConfig({
         },
       },
       {
+        // The stylesheet thresholds are measured values; a named constant for
+        // each would only repeat the rule name beside it.
+        files: ["stylelint.config.ts"],
+        rules: {
+          "no-magic-numbers": "off",
+        },
+      },
+      {
         // The question bank is data; splitting it by level would scatter
         // related questions without making any of them easier to review.
         files: ["src/questions.ts"],

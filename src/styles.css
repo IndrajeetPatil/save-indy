@@ -7,7 +7,6 @@
   --text: #f6ecdc;
   --muted: #d2c0a4;
   --gold: #f0c75a;
-  --gold-dark: #8a6420;
   --good: #7fd36e;
   --warn: #ffb547;
   --bad: #ff7d6b;
@@ -280,7 +279,9 @@ code {
   width: var(--fill);
   height: 100%;
   background: var(--warn);
-  transition: width 0.45s ease-out;
+  transition-property: width;
+  transition-duration: 0.45s;
+  transition-timing-function: ease-out;
 }
 
 .meter[data-state="good"] .meter-fill {
@@ -688,13 +689,16 @@ kbd {
 /* Wide screens, and phones held sideways, put the scene and the quiz side
    by side; the scene stays short enough to fit the screen's height. */
 @media (min-width: 60rem), (orientation: landscape) and (min-width: 40rem) {
-  :root {
-    --pinned-height: 0;
+  html {
+    scroll-padding-top: 0;
   }
 
   body {
-    background:
-      radial-gradient(circle at 50% 0%, #3a2618 0%, transparent 60%), var(--bg);
+    background-image: radial-gradient(
+      circle at 50% 0%,
+      #3a2618 0%,
+      transparent 60%
+    );
   }
 
   .layout {
