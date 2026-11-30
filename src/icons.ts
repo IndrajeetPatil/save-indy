@@ -129,5 +129,4 @@ function iconText(
   return nodes;
 }
 
-export type { IconName };
 export { fillIcons, iconMarkup, iconText, makeIcon };

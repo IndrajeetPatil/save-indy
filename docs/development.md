@@ -54,17 +54,17 @@ _Save Indy!_ is a TypeScript single-page app built with
 `vp run qa` runs the same gates as the [QA workflow](../.github/workflows/frontend-qa.yml)
 and the separate [Lighthouse workflow](../.github/workflows/lighthouse.yml):
 
-| Gate                       | Tool                                                                                                                                                                 |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Formatting, lint, types    | Oxfmt and type-aware Oxlint with every rule category on                                                                                                              |
-| Git hooks                  | prek: file hygiene, gitleaks, rumdl, typos, CSS quality, and Conventional Commit messages                                                                            |
-| CSS code quality           | Stylelint with every `@projectwallace/stylelint-plugin` rule, each limit set to the stylesheet's measured value in `stylelint.config.ts`                             |
-| Unit tests                 | Vitest in real Chromium, with 100% statement, branch, function, and line coverage                                                                                    |
-| Dead code and complexity   | Fallow                                                                                                                                                               |
-| Type coverage              | `type-coverage` at 100%                                                                                                                                              |
-| Dependency audit           | `pnpm audit` at moderate severity                                                                                                                                    |
-| Gameplay and accessibility | Playwright with axe-core (WCAG 2.2 AA) in Chromium, desktop Safari (WebKit), and iPhone Safari                                                                       |
-| Web quality                | Lighthouse CI, median of five mobile runs: accessibility, best practices, SEO, and agentic browsing at 100; performance ≥ 90; LCP ≤ 3 s, CLS ≤ 0.1, and TBT ≤ 200 ms |
+| Gate                       | Tool                                                                                                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Formatting, lint, types    | Oxfmt and type-aware Oxlint with every rule category on                                                                                                                |
+| Git hooks                  | prek: file hygiene, gitleaks, rumdl, typos, CSS quality, and Conventional Commit messages                                                                              |
+| CSS code quality           | Stylelint with every `@projectwallace/stylelint-plugin` rule, each limit set to the stylesheet's measured value in `stylelint.config.ts`                               |
+| Unit tests                 | Vitest in real Chromium, with 100% statement, branch, function, and line coverage                                                                                      |
+| Dead code and complexity   | Fallow                                                                                                                                                                 |
+| Type coverage              | `type-coverage` at 100%                                                                                                                                                |
+| Dependency audit           | `pnpm audit` at moderate severity                                                                                                                                      |
+| Gameplay and accessibility | Playwright with axe-core (WCAG 2.2 AA) in Chromium, desktop Safari (WebKit), and iPhone Safari                                                                         |
+| Web quality                | Lighthouse CI, median of five mobile runs: accessibility, best practices, SEO, and agentic browsing at 100; performance ≥ 95; LCP ≤ 1.2 s, CLS ≤ 0.1, and TBT ≤ 100 ms |
 
 The self-contained `Lighthouse` workflow runs on every pull request and manual
 dispatch, with read-only token permissions. It audits only the main page,
@@ -89,6 +89,21 @@ hashed names or minifier output to move the numbers.
 - Raise a limit only for a deliberate design change, and say why in the pull
   request. The average rules accept whole numbers only, so they sit at the next
   integer above the measured value.
+
+## Dependency upgrades
+
+| What                        | Where it is pinned                                                                  |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| Node.js                     | `.node-version`, with a compatible `engines.node` in `package.json`                 |
+| pnpm                        | `packageManager` in `package.json`, with a compatible `engines.pnpm`                |
+| Vite+, Vite, Vitest         | `catalog` in `pnpm-workspace.yaml`; Vitest matches the version Vite+ bundles        |
+| prek                        | `minimum_prek_version` in `prek.toml`, no newer than `prek-action`'s `latest-known` |
+| Git hooks                   | Frozen SHAs in `prek.toml`                                                          |
+| Lighthouse CI (`@lhci/cli`) | `lighthouse` task in `vite.config.ts`                                               |
+| GitHub Actions              | Commit SHA plus `# vX.Y.Z` comment in each workflow                                 |
+
+The [`update-deps` prompt](../.github/prompts/update-deps.md) walks through
+upgrading all of them.
 
 ## Adding a question
 

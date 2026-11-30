@@ -132,7 +132,7 @@ function nextQuestion(state: GameState): GameState {
   return { ...state, index: state.index + 1, choice: null };
 }
 
-export type { GameState, Outcome, Round };
+export type { GameState, Outcome };
 export {
   answer,
   createGame,
