@@ -235,5 +235,5 @@ function startApp(options: AppOptions): App {
   return new App(options);
 }
 
-export type { AppOptions, Sound, Stage };
+export type { Sound };
 export { startApp };

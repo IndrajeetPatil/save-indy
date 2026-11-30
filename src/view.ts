@@ -261,7 +261,7 @@ function renderFeedback(view: View, state: GameState): void {
   view.feedback.hidden = false;
 }
 
-export type { ScreenName, View };
+export type { View };
 export { LEVEL_NAMES };
 export {
   announce,

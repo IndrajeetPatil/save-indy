@@ -210,5 +210,5 @@ function drawSnake(
   }
 }
 
-export type { Pose, Sprites };
+export type { Pose };
 export { EXPLORER_HEIGHT, drawExplorer, drawSnake, paintSprites, whipHand };
