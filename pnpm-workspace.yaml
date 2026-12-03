@@ -2,10 +2,10 @@ allowBuilds:
   fallow: true
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vitest: 5.1.1
+  vitest: 5.1.2
   vite-plus: 1.8.0
-  "@vitest/browser-playwright": 5.1.1
-  "@vitest/coverage-v8": 5.1.1
+  "@vitest/browser-playwright": 5.1.2
+  "@vitest/coverage-v8": 5.1.2
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
