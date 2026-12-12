@@ -9,14 +9,18 @@ deployed to GitHub Pages. Start with the [README](README.md) and the
 - The toolchain is Vite+ (`vp`), configured in `vite.config.ts`. Use `vp`
   commands (`vp check`, `vp test`, `vp run <task>`, `vp exec <bin>`,
   `vp pm <command>`) rather than calling pnpm, Node.js, or Vitest directly.
+
 - All text reaches the page through `textContent` or `setRichText`; lint
   forbids `innerHTML` and similar sinks. Keep it that way: the production
   build ships a strict Content Security Policy.
+
 - The scene renders at 160 × 120 and CSS scales it with square pixels. The
   background must stay fully opaque, or earlier frames show through (a unit
   test guards this).
+
 - Questions live in `src/questions.ts`. Verify any JavaScript claim by running
   it before adding or changing a question or explanation.
+
 - Docs describe the current state only; history belongs in commits and PRs.
 
 ## Checks
@@ -41,15 +45,11 @@ dependency, hook, and GitHub Actions upgrades.
 ## Learn from mistakes
 
 When a check fails, a reviewer raises a finding, or you notice a mistake in
-your own work, fix it, then ask what led you to it. If `AGENTS.md` or a doc
-under `docs/` gave missing, ambiguous, or wrong guidance, correct that
-guidance in the same pull request, stating the general rule rather than the
-incident. Never weaken a quality gate instead.
+your own work, fix it. If `AGENTS.md` or a doc under `docs/` gave missing,
+ambiguous, or wrong guidance, correct that guidance in the same pull request,
+stating the general rule rather than the incident.
 
 ## Pull requests
-
-Follow these rules without relying on any instructions outside this
-repository:
 
 - Write every commit message and PR title as a Conventional Commit,
   `type(scope): description`, lowercase and imperative, with an allowed type
@@ -79,9 +79,9 @@ repository:
   reviewer or silence counts as approval. Once usage refreshes, comment
   `@codex review` once; only this case needs the comment.
 
-- Once CI is green and the review gate is met, squash-merge, then verify the
-  merged state. Recheck the head, threads, and checks immediately before
-  merging, and never bypass branch protections.
+- Once CI is green and the review gate is met, squash-merge. Recheck the head,
+  threads, and checks immediately before merging, and never bypass branch
+  protections.
 
 - Update a PR branch from `main` only to resolve conflicts or pick up a change
   the PR depends on, never just to bring it up to date.
