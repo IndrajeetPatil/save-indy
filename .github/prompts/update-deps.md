@@ -76,11 +76,12 @@ Do not mirror these versions into GitHub Actions files; `setup-vp` reads
 ## GitHub Actions
 
 Check current first-party documentation and releases for every action used in
-`.github/workflows/` (`deploy.yml` and `security.yml` use actions directly).
-Pin third-party actions by full commit SHA with a `# vX.Y.Z` comment; when
-updating, replace both the SHA and the version comment with the latest stable
-release. Reference `IndrajeetPatil/workflows` reusable workflows as `@main`,
-never a SHA.
+`.github/workflows/` (`deploy.yml` and `security.yml` use actions directly)
+and check the latest release in `IndrajeetPatil/workflows`
+(`gh release view --repo IndrajeetPatil/workflows`). Pin every action and
+`IndrajeetPatil/workflows` reusable workflow by full commit SHA with a
+`# vX.Y.Z` comment; when updating, replace both the SHA and the version comment
+with the latest stable release, with no `@main` exceptions.
 
 Take each SHA from the GitHub API, never from a web page or changelog:
 `gh api repos/<owner>/<repo>/commits/<tag> --jq .sha` resolves the tag,
