@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: frontend-qa-${{ github.ref }}
+  group: frontend-qa-caller-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
