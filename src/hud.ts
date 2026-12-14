@@ -44,9 +44,9 @@ function renderStat(stat: Stat, value: number, highIsGood: boolean): void {
 }
 
 /**
- * @param stats The threat and health meters.
- * @param threat Threat on the 0-100 scale.
- * @param health Health on the 0-100 scale.
+ * @param stats - The threat and health meters.
+ * @param threat - Threat on the 0-100 scale.
+ * @param health - Health on the 0-100 scale.
  */
 function renderStats(
   stats: { readonly threat: Stat; readonly health: Stat },

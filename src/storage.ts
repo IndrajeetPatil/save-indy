@@ -3,7 +3,7 @@ const MUTED_KEY = "save-indy:muted";
 /**
  * Read a stored flag, treating unavailable storage (private browsing, blocked
  * cookies) as "not set" so the game still runs.
- * @param key Storage key.
+ * @param key - Storage key.
  * @returns Whether the flag is set.
  */
 function readFlag(key: string): boolean {
@@ -16,8 +16,8 @@ function readFlag(key: string): boolean {
 
 /**
  * Store a flag, ignoring unavailable storage.
- * @param key Storage key.
- * @param value Flag value.
+ * @param key - Storage key.
+ * @param value - Flag value.
  */
 function writeFlag(key: string, value: boolean): void {
   try {
@@ -35,7 +35,7 @@ export function loadMuted(): boolean {
 }
 
 /**
- * @param muted Whether sound is off.
+ * @param muted - Whether sound is off.
  */
 export function saveMuted(muted: boolean): void {
   writeFlag(MUTED_KEY, muted);

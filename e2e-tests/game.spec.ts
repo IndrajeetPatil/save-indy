@@ -116,6 +116,7 @@ test("sound plays even when the iPhone's silent switch is on", async ({
   hasTouch,
 }) => {
   await startGame(page);
+
   // Only Apple's WebKit builds ship the Audio Session API; Linux WebKit and
   // Chromium do not.
   test.skip(

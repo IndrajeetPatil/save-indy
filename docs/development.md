@@ -66,13 +66,14 @@ and the separate [Lighthouse workflow](../.github/workflows/lighthouse.yml):
 | Gameplay and accessibility | Playwright with axe-core (WCAG 2.2 AA) in Chromium, desktop Safari (WebKit), and iPhone Safari                                                                         |
 | Web quality                | Lighthouse CI, median of five mobile runs: accessibility, best practices, SEO, and agentic browsing at 100; performance ≥ 95; LCP ≤ 1.2 s, CLS ≤ 0.1, and TBT ≤ 100 ms |
 
-The self-contained `Lighthouse` workflow runs on every pull request and manual
-dispatch, with read-only token permissions. It audits only the main page,
-using the routes and budgets in `.lighthouserc.json`. Native assertion logs
-show actual values, limits, and samples in colour; HTML and JSON reports are
-retained as `lighthouse-reports` artifacts for 14 days, including after
-failures. Setup dependencies and the exact Node/Vite+ toolchain are cached;
-Lighthouse measurements always run afresh. No status token is needed.
+The `Lighthouse` workflow runs on every pull request and manual dispatch via the
+pinned `IndrajeetPatil/workflows/.github/workflows/lighthouse.yaml` workflow,
+with read-only token permissions. It audits only the main page, using the
+routes and budgets in `.lighthouserc.json`. Native assertion logs show actual
+values, limits, and samples in colour; HTML and JSON reports are retained as
+`lighthouse-reports` artifacts for 14 days, including after failures. Setup
+dependencies and the exact Node/Vite+ toolchain are cached; Lighthouse
+measurements always run afresh. No status token is needed.
 
 ## CSS quality limits
 

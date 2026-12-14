@@ -15,11 +15,11 @@ interface Mixer {
 
 /**
  * Fill a buffer with white noise, optionally fading out like a room's echo.
- * @param context Audio context that will play the buffer.
- * @param options Length in seconds, channel count, and decay exponent.
- * @param options.seconds Buffer length.
- * @param options.channels One for mono, two for a stereo room.
- * @param options.decay Exponent of the fade-out; zero keeps a steady level.
+ * @param context - Audio context that will play the buffer.
+ * @param options - Length in seconds, channel count, and decay exponent.
+ * @param options.seconds - Buffer length.
+ * @param options.channels - One for mono, two for a stereo room.
+ * @param options.decay - Exponent of the fade-out; zero keeps a steady level.
  * @returns The filled buffer.
  */
 function noiseBuffer(
@@ -45,7 +45,7 @@ function noiseBuffer(
 
 /**
  * Route effects through a gentle compressor and a stone-temple reverb.
- * @param context Audio context to build the graph in.
+ * @param context - Audio context to build the graph in.
  * @returns The mixer that effects play into.
  */
 function createMixer(context: AudioContext): Mixer {

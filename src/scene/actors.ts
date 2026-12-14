@@ -110,7 +110,7 @@ function composeFigure(sprites: Sprites, pose: StandingPose) {
 }
 
 /**
- * @param position Top-left of the explorer's body sprite.
+ * @param position - Top-left of the explorer's body sprite.
  * @returns Where the whip hand is, in scene coordinates.
  */
 function whipHand(position: Point): Point {
@@ -136,12 +136,12 @@ function drawStars(
 
 /**
  * Draw the explorer standing, or lying down with circling stars.
- * @param context Scene canvas.
- * @param sprites Painted sprites.
- * @param actor Pose, top-left of the standing body sprite, and clock.
- * @param actor.pose What the explorer is doing.
- * @param actor.position Top-left of the body sprite when standing.
- * @param actor.time Animation clock in seconds.
+ * @param context - Scene canvas.
+ * @param sprites - Painted sprites.
+ * @param actor - Pose, top-left of the standing body sprite, and clock.
+ * @param actor.pose - What the explorer is doing.
+ * @param actor.position - Top-left of the body sprite when standing.
+ * @param actor.time - Animation clock in seconds.
  */
 function drawExplorer(
   context: CanvasRenderingContext2D,
@@ -181,11 +181,11 @@ function drawTongue(context: CanvasRenderingContext2D, head: Point) {
 
 /**
  * Draw the snake slithering along the floor, head to the right.
- * @param context Scene canvas.
- * @param sprites Painted sprites.
- * @param snake Top-left of the head sprite and the animation clock.
- * @param snake.head Top-left of the head sprite.
- * @param snake.time Animation clock in seconds.
+ * @param context - Scene canvas.
+ * @param sprites - Painted sprites.
+ * @param snake - Top-left of the head sprite and the animation clock.
+ * @param snake.head - Top-left of the head sprite.
+ * @param snake.time - Animation clock in seconds.
  */
 function drawSnake(
   context: CanvasRenderingContext2D,

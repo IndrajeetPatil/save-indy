@@ -19,6 +19,7 @@ async function expectNoViolations(page: Page): Promise<void> {
   const { violations } = await new AxeBuilder({ page })
     .withTags(AXE_TAGS)
     .analyze();
+
   expect(
     violations.map(({ id, impact, nodes }) => ({
       id,

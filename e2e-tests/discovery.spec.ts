@@ -50,6 +50,7 @@ test("serves the privacy and legal notice page", async ({ page }) => {
   // The footer link on the home page navigates to privacy.
   await page.goto("/");
   await page.getByRole("link", { name: "Privacy" }).click();
+
   await expect(page).toHaveURL(/\/privacy\/$/u);
 });
 
@@ -74,6 +75,7 @@ test("loads no analytics on localhost", async ({ page }) => {
   });
 
   await page.goto("/");
+
   await expect(
     page.getByRole("button", { name: "Start", exact: true }),
   ).toBeVisible();
