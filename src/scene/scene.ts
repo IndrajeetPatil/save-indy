@@ -48,8 +48,8 @@ const snakeXForThreat = (threat: number) =>
 
 /**
  * Ease out, optionally overshooting the target a little like a strike.
- * @param progress Linear progress from 0 to 1.
- * @param overshoot Whether to overshoot and settle back.
+ * @param progress - Linear progress from 0 to 1.
+ * @param overshoot - Whether to overshoot and settle back.
  * @returns Eased progress.
  */
 function ease(progress: number, overshoot: boolean): number {
@@ -62,8 +62,8 @@ function ease(progress: number, overshoot: boolean): number {
 }
 
 /**
- * @param tween Snake movement.
- * @param seconds Current time.
+ * @param tween - Snake movement.
+ * @param seconds - Current time.
  * @returns The snake head's x position at that time.
  */
 function tweenValue(tween: Tween, seconds: number): number {
@@ -74,8 +74,8 @@ function tweenValue(tween: Tween, seconds: number): number {
 }
 
 /**
- * @param cue What happened.
- * @param elapsed Seconds since it happened.
+ * @param cue - What happened.
+ * @param elapsed - Seconds since it happened.
  * @returns Indy's pose.
  */
 function poseFor(cue: Cue, elapsed: number): Pose {
@@ -91,7 +91,7 @@ function poseFor(cue: Cue, elapsed: number): Pose {
 }
 
 /**
- * @param time Animation clock in seconds.
+ * @param time - Animation clock in seconds.
  * @returns Indy's position, rising and falling gently as he breathes.
  */
 function explorerAt(time: number): Point {
@@ -100,8 +100,8 @@ function explorerAt(time: number): Point {
 }
 
 /**
- * @param cue What happened.
- * @param elapsed Seconds since it happened.
+ * @param cue - What happened.
+ * @param elapsed - Seconds since it happened.
  * @returns How far the snake rears up while it strikes.
  */
 function rearHeight(cue: Cue, elapsed: number): number {
@@ -158,8 +158,8 @@ class Scene {
 
   /**
    * Animate to a new threat level.
-   * @param threat Threat on the 0-100 scale.
-   * @param cue What caused the change.
+   * @param threat - Threat on the 0-100 scale.
+   * @param cue - What caused the change.
    */
   // fallow-ignore-next-line unused-class-member -- called via the Stage type
   public update(threat: number, cue: Cue): void {
@@ -186,7 +186,7 @@ class Scene {
 
   /**
    * Draw one frame.
-   * @param seconds Time from a monotonic clock.
+   * @param seconds - Time from a monotonic clock.
    */
   public render(seconds: number): void {
     this.#now = seconds;

@@ -37,8 +37,8 @@ function reviewItem(root: Document, question: Question): HTMLLIElement {
 
 /**
  * Show how the round ended, the score, and the questions to revisit.
- * @param view The game view.
- * @param state Final game state.
+ * @param view - The game view.
+ * @param state - Final game state.
  */
 function renderEnd(view: View, state: GameState): void {
   const result = outcome(state);

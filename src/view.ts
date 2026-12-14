@@ -43,7 +43,7 @@ interface View {
 }
 
 /**
- * @param root Document holding the game markup.
+ * @param root - Document holding the game markup.
  * @returns References to every element the game updates.
  */
 function findView(root: Document): View {
@@ -83,8 +83,8 @@ function findView(root: Document): View {
 
 /**
  * Show one screen and hide the others.
- * @param view The game view.
- * @param name Screen to show.
+ * @param view - The game view.
+ * @param name - Screen to show.
  */
 function showScreen(view: View, name: ScreenName): void {
   for (const [key, screen] of Object.entries(view.screens)) {
@@ -94,8 +94,8 @@ function showScreen(view: View, name: ScreenName): void {
 
 /**
  * Announce a message to screen readers.
- * @param view The game view.
- * @param message Text to read out.
+ * @param view - The game view.
+ * @param message - Text to read out.
  */
 function announce(view: View, message: string): void {
   view.announcer.textContent = message;
@@ -103,8 +103,8 @@ function announce(view: View, message: string): void {
 
 /**
  * Show the speaker icon that matches the sound setting.
- * @param view The game view.
- * @param muted Whether sound is off.
+ * @param view - The game view.
+ * @param muted - Whether sound is off.
  */
 function renderMute(view: View, muted: boolean): void {
   view.mute.setAttribute("aria-pressed", String(muted));
@@ -129,9 +129,9 @@ function levelCard(view: View, level: Level, count: number) {
 
 /**
  * Fill the level picker with one radio card per level.
- * @param view The game view.
- * @param counts Number of questions per level.
- * @param selected Level to pre-select.
+ * @param view - The game view.
+ * @param counts - Number of questions per level.
+ * @param selected - Level to pre-select.
  */
 function renderLevels(
   view: View,
@@ -147,7 +147,7 @@ function renderLevels(
 }
 
 /**
- * @param view The game view.
+ * @param view - The game view.
  * @returns The level whose radio button is checked.
  */
 function selectedLevel(view: View): Level | undefined {
@@ -171,9 +171,9 @@ function answerButton(view: View, choice: string, position: number) {
 
 /**
  * Show the current question with a button per answer.
- * @param view The game view.
- * @param state Game state with an unanswered question.
- * @param onAnswer Called with the picked answer.
+ * @param view - The game view.
+ * @param state - Game state with an unanswered question.
+ * @param onAnswer - Called with the picked answer.
  */
 function renderQuestion(
   view: View,
@@ -233,8 +233,8 @@ function markAnswers(view: View, correct: string, choice: string | null) {
 
 /**
  * Lock the answers, mark the right and wrong ones, and explain.
- * @param view The game view.
- * @param state Game state right after an answer.
+ * @param view - The game view.
+ * @param state - Game state right after an answer.
  */
 function renderFeedback(view: View, state: GameState): void {
   const { question } = currentRound(state);

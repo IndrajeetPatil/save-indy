@@ -8,8 +8,8 @@ const isCodePart = (index: number) => index % DELIMITERS_PER_SPAN === 1;
  * Fill an element with text, rendering `backtick`-delimited spans as inline
  * code. Text with an unpaired backtick (such as the answer "`") is shown as is.
  * Everything is inserted as text nodes, never parsed as HTML.
- * @param element Element to fill; its existing children are replaced.
- * @param text Text to show.
+ * @param element - Element to fill; its existing children are replaced.
+ * @param text - Text to show.
  */
 export function setRichText(element: HTMLElement, text: string): void {
   const parts = text.split(BACKTICK);

@@ -48,7 +48,7 @@ interface AppOptions {
 const ANSWER_KEYS: readonly string[] = ["1", "2", "3", "4"];
 
 /**
- * @param bank Every available question.
+ * @param bank - Every available question.
  * @returns How many questions each level has.
  */
 function countByLevel(bank: readonly Question[]): Record<Level, number> {
@@ -64,7 +64,7 @@ function countByLevel(bank: readonly Question[]): Record<Level, number> {
 }
 
 /**
- * @param state Game state right after an answer.
+ * @param state - Game state right after an answer.
  * @returns The animation and sound that the answer deserves.
  */
 function cueFor(state: GameState): Exclude<Cue, "reset"> {
@@ -76,7 +76,7 @@ function cueFor(state: GameState): Exclude<Cue, "reset"> {
 }
 
 /**
- * @param event A key press.
+ * @param event - A key press.
  * @returns Whether it was pressed without a modifier, so it isn't a shortcut
  *   meant for the browser.
  */
@@ -228,7 +228,7 @@ class App {
 
 /**
  * Start the game on a page.
- * @param options Document, scene, sound, and optional test seams.
+ * @param options - Document, scene, sound, and optional test seams.
  * @returns The running game.
  */
 function startApp(options: AppOptions): App {

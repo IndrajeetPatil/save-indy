@@ -8,9 +8,9 @@ const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
 /**
  * Load Google Analytics unless the page runs on a local host.
- * @param root Document to add the tag to.
- * @param hostname Host the page is served from.
- * @param target Global object that holds gtag.js's `dataLayer` queue.
+ * @param root - Document to add the tag to.
+ * @param hostname - Host the page is served from.
+ * @param target - Global object that holds gtag.js's `dataLayer` queue.
  * @returns Whether the tag was added.
  */
 function startAnalytics(

@@ -55,8 +55,8 @@ const isIconName = (value: string | undefined): value is IconName =>
 
 /**
  * Build a decorative inline SVG icon; the control around it carries the name.
- * @param root Document that owns the icon.
- * @param name Which icon to draw.
+ * @param root - Document that owns the icon.
+ * @param name - Which icon to draw.
  * @returns An `<svg>` hidden from assistive technology.
  */
 function makeIcon(root: Document, name: IconName): SVGSVGElement {
@@ -76,7 +76,7 @@ function makeIcon(root: Document, name: IconName): SVGSVGElement {
 /**
  * Render an icon as SVG markup, for inlining into the page at build time so
  * it is in place before any script runs.
- * @param name Which icon to draw; unknown names yield `undefined`.
+ * @param name - Which icon to draw; unknown names yield `undefined`.
  * @returns The `<svg>` markup.
  */
 function iconMarkup(name: string): string | undefined {
@@ -89,7 +89,7 @@ function iconMarkup(name: string): string | undefined {
 
 /**
  * Replace every `<span data-icon="name">` placeholder in the page with its icon.
- * @param root Document to fill.
+ * @param root - Document to fill.
  */
 function fillIcons(root: Document): void {
   for (const slot of root.querySelectorAll<HTMLElement>("[data-icon]")) {
@@ -102,11 +102,11 @@ function fillIcons(root: Document): void {
 
 /**
  * Build an icon followed by text, with optional text only screen readers hear.
- * @param root Document that owns the nodes.
- * @param parts The icon, the spoken-only text, and the visible text.
- * @param parts.icon Which icon to show.
- * @param parts.hidden Text for screen readers only.
- * @param parts.text Visible text; backtick spans render as code.
+ * @param root - Document that owns the nodes.
+ * @param parts - The icon, the spoken-only text, and the visible text.
+ * @param parts.icon - Which icon to show.
+ * @param parts.hidden - Text for screen readers only.
+ * @param parts.text - Visible text; backtick spans render as code.
  * @returns The nodes, in reading order.
  */
 function iconText(

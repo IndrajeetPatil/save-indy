@@ -7,7 +7,7 @@ interface Point {
 }
 
 /**
- * @param canvas Canvas to draw on.
+ * @param canvas - Canvas to draw on.
  * @returns Its 2D context.
  */
 function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
@@ -19,8 +19,8 @@ function context2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
 }
 
 /**
- * @param width Width in pixels.
- * @param height Height in pixels.
+ * @param width - Width in pixels.
+ * @param height - Height in pixels.
  * @returns A new off-screen canvas.
  */
 function makeCanvas(width: number, height: number): HTMLCanvasElement {
@@ -46,8 +46,8 @@ function paintRow(
 /**
  * Paint pixel art described as rows of palette characters onto a new canvas,
  * so each frame can draw it with a single `drawImage`.
- * @param rows Strings of equal length, one per pixel row.
- * @param palette Colour for each character.
+ * @param rows - Strings of equal length, one per pixel row.
+ * @param palette - Colour for each character.
  * @returns A canvas holding the sprite.
  */
 function paintSprite(
@@ -65,11 +65,11 @@ function paintSprite(
 
 /**
  * Draw a straight line of square "pixels" between two points.
- * @param context Target canvas.
- * @param line Endpoints and the edge length of each pixel square.
- * @param line.from Start point.
- * @param line.to End point.
- * @param line.size Edge length of each square.
+ * @param context - Target canvas.
+ * @param line - Endpoints and the edge length of each pixel square.
+ * @param line.from - Start point.
+ * @param line.to - End point.
+ * @param line.size - Edge length of each square.
  */
 function pixelLine(
   context: CanvasRenderingContext2D,
@@ -92,7 +92,7 @@ function pixelLine(
 /**
  * A small deterministic random generator, so the procedurally painted temple
  * looks the same on every visit. Quality only needs to fool the eye.
- * @param seed Starting point of the sequence.
+ * @param seed - Starting point of the sequence.
  * @returns A function returning numbers in [0, 1).
  */
 function seededRandom(seed: number): () => number {

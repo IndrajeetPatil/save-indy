@@ -110,12 +110,11 @@ export default defineConfig({
   // GitHub Pages serves the game from a sub-path; relative URLs keep the build
   // portable to any host and path.
   base: "./",
-  plugins:
-    lazyPlugins(() => [
-      inlineIcons(),
-      preloadFont(),
-      contentSecurityPolicy(),
-    ]) ?? [],
+  plugins: lazyPlugins(() => [
+    inlineIcons(),
+    preloadFont(),
+    contentSecurityPolicy(),
+  ]),
   build: {
     // The font ships as WOFF2 only; inlining it would defeat caching.
     assetsInlineLimit: 0,
@@ -160,7 +159,7 @@ export default defineConfig({
       },
       lighthouse: {
         command:
-          "vp build --logLevel warn && vp dlx --silent @lhci/cli@0.16.1 collect && vp dlx --silent @lhci/cli@0.16.1 assert",
+          "vp build --logLevel warn && vp dlx --silent @lhci/cli@0.17.0 collect && vp dlx --silent @lhci/cli@0.17.0 assert",
         cache: false,
       },
     },

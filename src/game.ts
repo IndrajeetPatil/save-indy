@@ -27,9 +27,9 @@ interface GameState {
 
 /**
  * Start a round with the level's questions and their answers in random order.
- * @param level Difficulty to draw questions from.
- * @param bank Every available question.
- * @param random Source of uniform numbers in [0, 1), injectable for tests.
+ * @param level - Difficulty to draw questions from.
+ * @param bank - Every available question.
+ * @param random - Source of uniform numbers in [0, 1), injectable for tests.
  * @returns The opening state.
  */
 function createGame(
@@ -60,7 +60,7 @@ function createGame(
 }
 
 /**
- * @param state Current state.
+ * @param state - Current state.
  * @returns The question being asked, with its answers in play order.
  */
 function currentRound(state: GameState): Round {
@@ -73,8 +73,8 @@ function currentRound(state: GameState): Round {
 
 /**
  * Score an answer to the current question. Answering twice has no effect.
- * @param state Current state.
- * @param choice The answer the player picked.
+ * @param state - Current state.
+ * @param choice - The answer the player picked.
  * @returns The next state.
  */
 function answer(state: GameState, choice: string): GameState {
@@ -95,7 +95,7 @@ function answer(state: GameState, choice: string): GameState {
 }
 
 /**
- * @param state Current state.
+ * @param state - Current state.
  * @returns Whether the current question was answered correctly.
  */
 function lastAnswerCorrect(state: GameState): boolean {
@@ -104,7 +104,7 @@ function lastAnswerCorrect(state: GameState): boolean {
 
 /**
  * Decide whether the round is over, and how it ended.
- * @param state Current state.
+ * @param state - Current state.
  * @returns The round's outcome so far.
  */
 function outcome(state: GameState): Outcome {
@@ -122,7 +122,7 @@ function outcome(state: GameState): Outcome {
 
 /**
  * Move to the next question after an answer, while the round is still on.
- * @param state Current state.
+ * @param state - Current state.
  * @returns The state for the next question, or `state` if it can't advance.
  */
 function nextQuestion(state: GameState): GameState {

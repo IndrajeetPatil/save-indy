@@ -15,8 +15,8 @@ const CORRECT_BY_PROMPT = new Map(
 
 /**
  * Open the game and start a round, collecting console errors and CSP reports.
- * @param page Playwright page.
- * @param level Level to play.
+ * @param page - Playwright page.
+ * @param level - Level to play.
  * @returns Console errors seen so far, updated as the test continues.
  */
 async function startGame(
@@ -41,8 +41,8 @@ async function startGame(
 
 /**
  * Answer the question on screen.
- * @param page Playwright page.
- * @param right Whether to pick the right answer.
+ * @param page - Playwright page.
+ * @param right - Whether to pick the right answer.
  */
 async function answerQuestion(page: Page, right: boolean): Promise<void> {
   const prompt = await page.locator("#question").textContent();
@@ -58,8 +58,8 @@ async function answerQuestion(page: Page, right: boolean): Promise<void> {
 
 /**
  * Keep answering until the round ends.
- * @param page Playwright page.
- * @param right Whether to answer every question right or wrong.
+ * @param page - Playwright page.
+ * @param right - Whether to answer every question right or wrong.
  */
 async function playToEnd(page: Page, right: boolean): Promise<void> {
   const endScreen = page.locator("#end-screen");
@@ -78,7 +78,7 @@ declare global {
 
 /**
  * Record every AudioContext the page creates, before its scripts run.
- * @param page Playwright page.
+ * @param page - Playwright page.
  */
 async function trackAudioContexts(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -94,7 +94,7 @@ async function trackAudioContexts(page: Page): Promise<void> {
 }
 
 /**
- * @param page Playwright page set up with `trackAudioContexts`.
+ * @param page - Playwright page set up with `trackAudioContexts`.
  * @returns The state of every AudioContext the page created.
  */
 async function audioStates(page: Page): Promise<string[]> {
@@ -104,7 +104,7 @@ async function audioStates(page: Page): Promise<string[]> {
 }
 
 /**
- * @param page Playwright page.
+ * @param page - Playwright page.
  * @returns Safari's audio session type, or `null` where the API is missing.
  */
 async function audioSessionType(page: Page): Promise<string | null> {
@@ -112,7 +112,7 @@ async function audioSessionType(page: Page): Promise<string | null> {
 }
 
 /**
- * @param url An absolute URL, or `null`.
+ * @param url - An absolute URL, or `null`.
  * @returns The last path segment of the URL.
  */
 function fileName(url: string | null): string {
@@ -121,8 +121,8 @@ function fileName(url: string | null): string {
 
 /**
  * Load a file the way a browser would.
- * @param page Playwright page.
- * @param path Site-relative path.
+ * @param page - Playwright page.
+ * @param path - Site-relative path.
  * @returns The response status and content type.
  */
 async function fetchAsset(
@@ -138,8 +138,8 @@ async function fetchAsset(
 
 /**
  * Tap on touch devices and click elsewhere, as a player would.
- * @param target Element to activate.
- * @param hasTouch Whether the browser emulates a touch screen.
+ * @param target - Element to activate.
+ * @param hasTouch - Whether the browser emulates a touch screen.
  */
 async function press(target: Locator, hasTouch: boolean): Promise<void> {
   await (hasTouch ? target.tap() : target.click());

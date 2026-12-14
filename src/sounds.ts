@@ -108,8 +108,8 @@ interface Envelope {
 
 /**
  * Shape a gain into a quick attack and an exponential decay.
- * @param gain Parameter to automate.
- * @param envelope Start time, peak level, end time, and attack.
+ * @param gain - Parameter to automate.
+ * @param envelope - Start time, peak level, end time, and attack.
  */
 function applyEnvelope(gain: AudioParam, envelope: Envelope): void {
   gain.setValueAtTime(SILENT_GAIN, envelope.start);
@@ -122,9 +122,9 @@ function applyEnvelope(gain: AudioParam, envelope: Envelope): void {
 
 /**
  * Play a slice of the shared noise through a filter, shaped by an envelope.
- * @param mixer Graph to play into.
- * @param filter Node that colours the noise.
- * @param envelope Timing and level in context seconds.
+ * @param mixer - Graph to play into.
+ * @param filter - Node that colours the noise.
+ * @param envelope - Timing and level in context seconds.
  */
 function playNoise(mixer: Mixer, filter: AudioNode, envelope: Envelope): void {
   const { context, noise } = mixer;
@@ -140,8 +140,8 @@ function playNoise(mixer: Mixer, filter: AudioNode, envelope: Envelope): void {
 
 /**
  * A whip crack: a rising whoosh that ends in a sharp snap.
- * @param mixer Graph to play into.
- * @param start Context time at which the swing begins.
+ * @param mixer - Graph to play into.
+ * @param start - Context time at which the swing begins.
  */
 function playCrack(mixer: Mixer, start: number): void {
   const { context } = mixer;
@@ -193,8 +193,8 @@ function playCrack(mixer: Mixer, start: number): void {
 
 /**
  * A snake hiss: breathy, wobbling noise that swells and fades.
- * @param mixer Graph to play into.
- * @param start Context time at which the hiss begins.
+ * @param mixer - Graph to play into.
+ * @param start - Context time at which the hiss begins.
  */
 function playHiss(mixer: Mixer, start: number): void {
   const { context } = mixer;
@@ -220,8 +220,8 @@ function playHiss(mixer: Mixer, start: number): void {
 
 /**
  * A vibrato that fades in after the note settles.
- * @param context Audio context to build the oscillator in.
- * @param note Note to sing, timed in context seconds.
+ * @param context - Audio context to build the oscillator in.
+ * @param note - Note to sing, timed in context seconds.
  * @returns A node to connect to each oscillator's detune, in cents.
  */
 function addVibrato(context: AudioContext, note: Note): AudioNode {
@@ -239,8 +239,8 @@ function addVibrato(context: AudioContext, note: Note): AudioNode {
 /**
  * One brass note: two detuned saws through a lowpass that opens on the
  * attack, like a player's lips buzzing into the horn.
- * @param mixer Graph to play into.
- * @param note Pitch, timing in context seconds, level, and expression.
+ * @param mixer - Graph to play into.
+ * @param note - Pitch, timing in context seconds, level, and expression.
  */
 function playBrass(mixer: Mixer, note: Note): void {
   const { context } = mixer;
@@ -285,9 +285,9 @@ function playBrass(mixer: Mixer, note: Note): void {
 
 /**
  * Play a phrase of brass notes.
- * @param mixer Graph to play into.
- * @param notes Notes timed from the start of the phrase.
- * @param start Context time at which the phrase begins.
+ * @param mixer - Graph to play into.
+ * @param notes - Notes timed from the start of the phrase.
+ * @param start - Context time at which the phrase begins.
  */
 function playPhrase(mixer: Mixer, notes: readonly Note[], start: number): void {
   for (const note of notes) {

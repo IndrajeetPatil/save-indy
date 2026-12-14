@@ -10,8 +10,8 @@ const WHIP_ARC = 14;
 
 /**
  * Draw flickering torch flames and the warm light they cast.
- * @param context Scene canvas.
- * @param time Animation clock in seconds.
+ * @param context - Scene canvas.
+ * @param time - Animation clock in seconds.
  */
 function drawTorches(context: CanvasRenderingContext2D, time: number): void {
   for (const [index, torch] of TORCHES.entries()) {
@@ -55,11 +55,11 @@ function drawSpark(context: CanvasRenderingContext2D, tip: Point): void {
 
 /**
  * Draw the whip unfurling in an arc from Indy's hand, cracking at the tip.
- * @param context Scene canvas.
- * @param whip Hand and tip positions and the seconds since the swing began.
- * @param whip.hand Where the whip starts.
- * @param whip.tip Where the whip cracks.
- * @param whip.elapsed Seconds since the whip started to unfurl.
+ * @param context - Scene canvas.
+ * @param whip - Hand and tip positions and the seconds since the swing began.
+ * @param whip.hand - Where the whip starts.
+ * @param whip.tip - Where the whip cracks.
+ * @param whip.elapsed - Seconds since the whip started to unfurl.
  */
 function drawWhip(
   context: CanvasRenderingContext2D,
@@ -88,9 +88,9 @@ function drawWhip(
 
 /**
  * Draw twinkling gold sparkles around a point.
- * @param context Scene canvas.
- * @param origin Top-left of the sparkle area.
- * @param time Animation clock in seconds.
+ * @param context - Scene canvas.
+ * @param origin - Top-left of the sparkle area.
+ * @param time - Animation clock in seconds.
  */
 function drawSparkles(
   context: CanvasRenderingContext2D,
@@ -109,8 +109,8 @@ function drawSparkles(
 
 /**
  * Draw dust motes drifting through the torchlight.
- * @param context Scene canvas.
- * @param time Animation clock in seconds.
+ * @param context - Scene canvas.
+ * @param time - Animation clock in seconds.
  */
 function drawDust(context: CanvasRenderingContext2D, time: number): void {
   context.fillStyle = COLOURS.dust;
