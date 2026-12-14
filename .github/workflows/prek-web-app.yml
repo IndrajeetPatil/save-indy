@@ -14,5 +14,5 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  prek:
+  prek-web-app:
     uses: IndrajeetPatil/workflows/.github/workflows/prek-web-app.yml@1eed36835d5c28e0ebf29957e7cac7f8b6640c92 # v3.0.2

@@ -1,4 +1,4 @@
-name: Frontend QA
+name: frontend-qa
 
 on:
   pull_request:
