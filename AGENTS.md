@@ -25,7 +25,7 @@ deployed to GitHub Pages. Start with the [README](README.md) and the
 
 ## Checks
 
-Keep `lighthouse.yml` named `Lighthouse` and pinned to the reusable
+Keep `lighthouse.yml` named `lighthouse` and pinned to the reusable
 `IndrajeetPatil/workflows/.github/workflows/lighthouse.yaml` workflow. Exclude
 privacy pages, use native LHCI assertion output for coloured measurements, and
 retain report artifacts after failures. Cache setup dependencies and the
