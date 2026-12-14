@@ -38,8 +38,9 @@ saying why, as in `vite.config.ts`.
 
 ## Prompts
 
-Reusable task prompts live in `.github/prompts/`: `update-deps` walks through
-dependency, hook, and GitHub Actions upgrades.
+Reusable task prompts live in `.github/prompts/`: `address-issues` checks and
+resolves unambiguous open issues, and `update-deps` walks through dependency,
+hook, and GitHub Actions upgrades.
 
 ## Learn from mistakes
 
