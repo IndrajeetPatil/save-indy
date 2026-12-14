@@ -78,11 +78,9 @@ test.describe("reduced motion", () => {
   test("disables the meter animation", async ({ page }) => {
     await page.goto("/");
 
-    const transition = await page
-      .locator(".meter-fill")
-      .first()
-      .evaluate((element) => getComputedStyle(element).transitionDuration);
-
-    expect(transition).toBe("0s");
+    await expect(page.locator(".meter-fill").first()).toHaveCSS(
+      "transition-duration",
+      "0s",
+    );
   });
 });
