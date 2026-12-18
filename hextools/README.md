@@ -1,25 +1,19 @@
 # hextools
 
-This folder contains the R script used to generate the `save-indy` hex
-sticker logo.
+This folder contains the script that renders the `save-indy` hex sticker
+logo.
 
 ## Generating the logo
 
 The sticker artwork is `data.svg`, a pixel-for-pixel composition of the
-game's own sprites from `src/scene/art.ts`: the snake, the explorer and the
-golden idol on its pedestal, standing on a strip of temple floor. To
-regenerate the logo:
+game's own sprites from `src/scene/art.ts`: the snake, the explorer, and the
+golden idol on its pedestal, standing on a strip of temple floor. `sticker.py`
+is a self-contained [uv script](https://docs.astral.sh/uv/guides/scripts/):
+its dependencies are declared inline, and it downloads the Rubik and Aller
+fonts on first run. Regenerate the logo from the repository root with:
 
-1. **Install R dependencies**:
+```bash
+./hextools/sticker.py
+```
 
-   ```r
-   install.packages(c("hexSticker", "magick", "showtext"))
-   ```
-
-2. **Run the script** from the repository root:
-
-   ```bash
-   Rscript hextools/script.R
-   ```
-
-   The generated logo is written to `docs/images/logo.png`.
+The logo is written to `docs/images/logo.png`.

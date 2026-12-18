@@ -75,7 +75,10 @@ Any inaccuracies are mine; please
 Interface icons are from GitHub's [Octicons](https://github.com/primer/octicons)
 (MIT License). The artwork and sounds are original to this game. The
 [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) font is by
-CodeMan38, under the SIL Open Font License.
+CodeMan38, under the SIL Open Font License. The hex sticker uses the
+[Rubik](https://fonts.google.com/specimen/Rubik) and
+[Aller](https://github.com/GuangchuangYu/hexSticker/tree/579314eed7e94335ef1c2393038985bee4186527/inst/fonts/Aller)
+fonts.
 
 ## Disclaimer
 
