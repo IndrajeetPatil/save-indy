@@ -36,6 +36,11 @@ Run `vp run qa` for implementation changes. Never lower a threshold or disable
 a check to get green. A lint rule may be switched off only with a comment
 saying why, as in `vite.config.ts`.
 
+Lists sit one entry per line. Tombi (`tombi.toml`) formats TOML and keeps an
+array expanded when its last item has a trailing comma; Oxfmt skips TOML. ryl
+(`.ryl.toml`) forbids YAML flow sequences and mappings such as `[main]`; both
+run as prek hooks.
+
 ## Prompts
 
 Reusable task prompts live in `.github/prompts/`: `address-issues` checks and

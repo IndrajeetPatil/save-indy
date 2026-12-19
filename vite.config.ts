@@ -217,6 +217,9 @@ export default defineConfig({
       ...GENERATED,
       "pnpm-lock.yaml",
       ".github/CODE_OF_CONDUCT.md",
+      // Tombi formats TOML (tombi.toml) and keeps arrays one item per line;
+      // Oxfmt would collapse short ones.
+      "**/*.toml",
     ],
   },
   lint: {

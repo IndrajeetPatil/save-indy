@@ -57,7 +57,7 @@ and the separate [Lighthouse workflow](../.github/workflows/lighthouse.yml):
 | Gate                       | Tool                                                                                                                                                                   |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Formatting, lint, types    | Oxfmt and type-aware Oxlint with every rule category on                                                                                                                |
-| Git hooks                  | prek: file hygiene, gitleaks, rumdl, typos, CSS quality, and Conventional Commit messages                                                                              |
+| Git hooks                  | prek: file hygiene, gitleaks, rumdl, typos, Tombi (TOML), ryl (YAML), CSS quality, and Conventional Commit messages                                                    |
 | CSS code quality           | Stylelint with every `@projectwallace/stylelint-plugin` rule, each limit set to the stylesheet's measured value in `stylelint.config.ts`                               |
 | Unit tests                 | Vitest in real Chromium, with 100% statement, branch, function, and line coverage                                                                                      |
 | Dead code and complexity   | Fallow                                                                                                                                                                 |
