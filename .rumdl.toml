@@ -13,4 +13,7 @@ punctuation = ".,;:"
 [MD033]
 # The README floats the hex sticker right at a fixed width and shows keys
 # with <kbd>, which Markdown syntax cannot express.
-allowed-elements = ["img", "kbd"]
+allowed-elements = [
+  "img",
+  "kbd",
+]

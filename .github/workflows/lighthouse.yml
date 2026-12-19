@@ -2,7 +2,8 @@ name: lighthouse
 
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:

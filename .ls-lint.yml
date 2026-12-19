@@ -1,6 +1,6 @@
 # Directory overrides replace all inherited rules; keep each layer explicit.
 ls:
-  .dir: kebab-case | regex:\.(claude|fallow|github|lighthouseci|rumdl_cache|vitest)
+  .dir: kebab-case | regex:\.(claude|fallow|github|lighthouseci|rumdl_cache|ryl_cache|vitest)
   .*: kebab-case
   .md: kebab-case | regex:(README|AGENTS|CLAUDE|LICENSE|CODE_OF_CONDUCT)
   .toml: kebab-case | regex:_typos
@@ -23,6 +23,7 @@ ignore:
   - .cache
   - .ruff_cache
   - .rumdl_cache
+  - .ryl_cache
   - .fallow
   - .lighthouseci
   - dist
