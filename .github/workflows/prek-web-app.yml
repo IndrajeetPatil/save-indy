@@ -16,4 +16,4 @@ concurrency:
 
 jobs:
   prek-web-app:
-    uses: IndrajeetPatil/workflows/.github/workflows/prek-web-app.yml@1eed36835d5c28e0ebf29957e7cac7f8b6640c92 # v3.0.2
+    uses: IndrajeetPatil/workflows/.github/workflows/prek-web-app.yml@62b148128f153a9ee8d1c16237d894f2fe19ef28 # v3.2.0
