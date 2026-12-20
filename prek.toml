@@ -184,3 +184,14 @@ language = "system"
 entry = "vp run css-quality"
 files = "(\\.css|^stylelint\\.config\\.ts|^package\\.json)$"
 pass_filenames = false
+
+# Installs the pinned `gh actions-lock` extension when it is missing. Runs on
+# pre-push because `prek-web-app.yml` omits `GH_TOKEN` (security.yml runs it in CI).
+[[repos.hooks]]
+id = "actions-lock-verify"
+name = "actions.lock matches workflow dependencies"
+language = "system"
+entry = "bash scripts/actions-lock.sh --verify"
+files = "^\\.github/workflows/"
+stages = ["pre-push"]
+pass_filenames = false
