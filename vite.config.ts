@@ -3,32 +3,12 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 import { iconMarkup } from "./src/icons.ts";
 
+// Keep the `fmt` and `lint` blocks as plain literals, without variables, spreads,
+// or function calls: `vp check`, `vp fmt`, and `vp lint` then read them without
+// running this file. Both tools already skip everything in .gitignore (build
+// output, coverage, and reports), so neither block repeats those paths.
+
 const isCI = Boolean(process.env["CI"]);
-
-// Generated output never gets formatted or linted.
-const GENERATED = [
-  "coverage/**",
-  "dist/**",
-  "playwright-report/**",
-  "test-results/**",
-  ".fallow/**",
-  ".lighthouseci/**",
-  ".vitest/**",
-];
-
-const LINT_PLUGINS = [
-  "eslint",
-  "typescript",
-  "unicorn",
-  "oxc",
-  "import",
-  "jsdoc",
-  "promise",
-  "node",
-  "vitest",
-] as const;
-
-const TEST_FILES = ["**/*.test.ts", "**/*.fixture.ts"];
 
 // Google Analytics hosts, from Google's CSP guide for Analytics without Ads
 // features: https://developers.google.com/tag-platform/security/guides/csp
@@ -118,7 +98,7 @@ export default defineConfig({
   build: {
     // The font ships as WOFF2 only; inlining it would defeat caching.
     assetsInlineLimit: 0,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: "index.html",
         privacy: "privacy/index.html",
@@ -214,7 +194,6 @@ export default defineConfig({
     singleAttributePerLine: true,
     sortImports: {},
     ignorePatterns: [
-      ...GENERATED,
       "pnpm-lock.yaml",
       ".github/CODE_OF_CONDUCT.md",
       // Tombi formats TOML (tombi.toml) and keeps arrays one item per line;
@@ -226,7 +205,17 @@ export default defineConfig({
     // Every rule in every category is an error. Rules below are only switched
     // off when they contradict another enabled rule, are obsolete for this
     // stack, or duplicate a stricter tool.
-    plugins: [...LINT_PLUGINS],
+    plugins: [
+      "eslint",
+      "typescript",
+      "unicorn",
+      "oxc",
+      "import",
+      "jsdoc",
+      "promise",
+      "node",
+      "vitest",
+    ],
     categories: {
       correctness: "error",
       suspicious: "error",
@@ -240,7 +229,6 @@ export default defineConfig({
       browser: true,
       builtin: true,
     },
-    ignorePatterns: GENERATED,
     options: {
       typeAware: true,
       typeCheck: true,
@@ -352,7 +340,7 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: TEST_FILES,
+        files: ["**/*.test.ts", "**/*.fixture.ts"],
         rules: {
           "vitest/consistent-test-it": ["error", { fn: "test" }],
           "vitest/require-hook": "error",
