@@ -15,4 +15,4 @@ concurrency:
 
 jobs:
   e2e:
-    uses: IndrajeetPatil/workflows/.github/workflows/e2e.yaml@1eed36835d5c28e0ebf29957e7cac7f8b6640c92 # v3.0.2
+    uses: IndrajeetPatil/workflows/.github/workflows/e2e.yaml@a1e2a729cc8b8536b129a48233d2c4445de78f47 # v3.2.2
