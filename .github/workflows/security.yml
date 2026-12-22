@@ -44,10 +44,29 @@ jobs:
         with:
           persist-credentials: false
 
+      # Installs the extension here rather than through scripts/actions-lock.sh,
+      # so the token below reaches only this checksum-verified release binary.
+      # Keep the version and checksum in step with the script.
+      - name: Install gh-actions-lock
+        env:
+          ACTIONS_LOCK_VERSION: "v0.5.1"
+          ACTIONS_LOCK_SHA256: "94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a"
+        run: |
+          install_dir="${RUNNER_TEMP}/gh-actions-lock"
+          mkdir -p "$install_dir"
+          curl --fail --location --silent --show-error \
+            "https://github.com/github/gh-actions-lock/releases/download/${ACTIONS_LOCK_VERSION}/linux-amd64" \
+            --output "${install_dir}/gh-actions-lock"
+          echo "${ACTIONS_LOCK_SHA256}  ${install_dir}/gh-actions-lock" | sha256sum --check
+          chmod +x "${install_dir}/gh-actions-lock"
+          cd "$install_dir"
+          gh extension install .
+
+      # The online check needs the read-only token to resolve every locked pin.
       - name: Verify actions.lock
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/actions-lock.sh --verify
+        run: gh actions-lock --verify
 
   dependency-audit:
     name: Dependency Audit (pnpm)
