@@ -1,8 +1,7 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
-  "entry": ["src/main.ts", "src/privacy.ts", "scripts/render-assets.ts"],
-  "ignorePatterns": ["**/*.css"],
   "failOnParseError": true,
+  "entry": ["src/privacy.ts", "scripts/render-assets.ts"],
   "rules": {
     "unused-file": "error",
     "unused-export": "error",
@@ -47,27 +46,38 @@
     "high-cyclomatic-complexity": "error",
     "high-cognitive-complexity": "error",
     "high-crap-score": "error",
-    "long-file": "error"
+    "long-file": "error",
+    "hardcoded-secret": "error",
+    "secret-to-network": "error"
   },
   "duplication": {
     "mode": "exact",
     "minTokens": 50,
     "minLines": 4,
+    "threshold": 0,
     "tests": {
       "ignore": false
-    },
-    "ignore": ["**/*.test.*", "**/*.spec.*"]
+    }
   },
   "health": {
     "maxCyclomatic": 5,
     "maxCognitive": 5,
+    "maxCrap": 21,
     "maxUnitSize": 60,
     "maxFileLines": 500,
+    "coverage": "coverage",
+    "failOnStaleThresholdOverride": "stale",
+    "inlineThresholdOverrides": false,
     "thresholdOverrides": [
       {
         "files": ["src/questions.ts"],
         "maxFileLines": 1250,
         "reason": "Static trivia question catalogue."
+      },
+      {
+        "files": ["src/styles.css"],
+        "maxFileLines": 750,
+        "reason": "Single-file game stylesheet; keep CSS in Fallow's scan while pinning its line ceiling."
       }
     ]
   }
