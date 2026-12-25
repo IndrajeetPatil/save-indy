@@ -170,7 +170,7 @@ export default defineConfig({
         "src/privacy.ts",
       ],
       reportsDirectory: "coverage",
-      reporter: ["text", "html", "lcov"],
+      reporter: ["text", "html", "lcov", "json"],
       thresholds: {
         statements: 100,
         branches: 100,
