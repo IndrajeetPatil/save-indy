@@ -2,29 +2,73 @@
   "$schema": "./node_modules/fallow/schema.json",
   "entry": ["src/main.ts", "src/privacy.ts", "scripts/render-assets.ts"],
   "ignorePatterns": ["**/*.css"],
+  "failOnParseError": true,
   "rules": {
-    "unused-files": "error",
-    "unused-exports": "error",
-    "unused-types": "error",
-    "unused-dependencies": "error",
-    "unused-dev-dependencies": "error",
-    "unused-optional-dependencies": "error",
-    "unused-enum-members": "error",
-    "unused-class-members": "error",
-    "unresolved-imports": "error",
-    "unlisted-dependencies": "error",
-    "duplicate-exports": "error",
-    "circular-dependencies": "error",
-    "type-only-dependencies": "error",
-    "test-only-dependencies": "error"
+    "unused-file": "error",
+    "unused-export": "error",
+    "unused-type": "error",
+    "deprecated-export-in-use": "error",
+    "unused-dependency": "error",
+    "unused-dev-dependency": "error",
+    "unused-optional-dependency": "error",
+    "unused-enum-member": "error",
+    "unused-class-member": "error",
+    "unused-namespace-member": "error",
+    "unused-protected-class-member": "error",
+    "namespace-escape": "error",
+    "unprovided-inject": "error",
+    "unrendered-component": "error",
+    "unused-component-prop": "error",
+    "prop-drilling": "error",
+    "thin-wrapper": "error",
+    "duplicate-prop-shape": "error",
+    "unresolved-import": "error",
+    "unlisted-dependency": "error",
+    "unlisted-binary": "error",
+    "duplicate-export": "error",
+    "duplicate-export-alias": "error",
+    "type-only-dependency": "error",
+    "test-only-dependency": "error",
+    "dev-dependency-in-production": "error",
+    "circular-dependency": "error",
+    "re-export-cycle": "error",
+    "package-cycle": "error",
+    "stale-suppression": "error",
+    "code-duplication": "error",
+    "invalid-suppression-marker": "error",
+    "invalid-threshold-override": "error",
+    "missing-suppression-reason": "error",
+    "unused-catalog-entry": "error",
+    "empty-catalog-group": "error",
+    "unresolved-catalog-reference": "error",
+    "unused-dependency-override": "error",
+    "misconfigured-dependency-override": "error",
+    "misplaced-directive": "error",
+    "high-cyclomatic-complexity": "error",
+    "high-cognitive-complexity": "error",
+    "high-crap-score": "error",
+    "long-file": "error"
   },
-  "duplicates": {
-    "mode": "strict",
+  "duplication": {
+    "mode": "exact",
     "minTokens": 50,
-    "minLines": 4
+    "minLines": 4,
+    "tests": {
+      "ignore": false
+    },
+    "ignore": ["**/*.test.*", "**/*.spec.*"]
   },
   "health": {
     "maxCyclomatic": 5,
-    "maxCognitive": 5
+    "maxCognitive": 5,
+    "maxUnitSize": 60,
+    "maxFileLines": 500,
+    "thresholdOverrides": [
+      {
+        "files": ["src/questions.ts"],
+        "maxFileLines": 1250,
+        "reason": "Static trivia question catalogue."
+      }
+    ]
   }
 }

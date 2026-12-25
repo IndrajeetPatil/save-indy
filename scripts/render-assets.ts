@@ -32,6 +32,7 @@ const PREVIEW = { file: "og-image.png", width: 1200, height: 630 } as const;
 async function waitForServer(): Promise<void> {
   for (let attempt = 0; attempt < SERVER_ATTEMPTS; attempt += 1) {
     try {
+      // fallow-ignore-next-line cleartext-transport -- Local preview server on loopback 127.0.0.1
       const response = await fetch(BASE_URL);
       if (response.ok) {
         return;
