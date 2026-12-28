@@ -21,19 +21,19 @@
     "actions-lock:verify": "scripts/actions-lock.sh --verify"
   },
   "dependencies": {
-    "@fontsource/press-start-2p": "^5.3.1"
+    "@fontsource/press-start-2p": "^6.0.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@ls-lint/ls-lint": "2.3.2",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@projectwallace/stylelint-plugin": "^1.1.1",
     "@types/node": "^26.6.12",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "fallow": "^4.0.0",
-    "playwright": "^1.66.0",
-    "stylelint": "^18.2.0",
+    "fallow": "^4.1.0",
+    "playwright": "^1.66.1",
+    "stylelint": "^18.3.0",
     "type-coverage": "^2.31.3",
     "typescript": "^6.0.3",
     "vite": "catalog:",
@@ -44,5 +44,5 @@
     "node": ">=26.12.0",
     "pnpm": ">=12.15.0"
   },
-  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }

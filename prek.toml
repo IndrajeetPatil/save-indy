@@ -1,4 +1,4 @@
-minimum_prek_version = "0.6.1"
+minimum_prek_version = "0.6.2"
 default_install_hook_types = [
   "pre-commit",
   "pre-push",
@@ -124,7 +124,7 @@ args = ["--force-exclude"]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "14c1b1b7aa21245e09a6dc92288a975e2c26071b" # frozen: v0.4.2
+rev = "c3baf6bc5df5077455e9d9fc82f185a8c3b54fd7" # frozen: v0.4.4
 
 [[repos.hooks]]
 id = "rumdl-check"
@@ -133,7 +133,7 @@ id = "rumdl-check"
 # item per line.
 [[repos]]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "5cc0c4cc287dae6446dfa03319daaa93bce5568f" # frozen: v1.12.1
+rev = "cc6f34ac18f464624d08731ed1ef91438e7b27f9" # frozen: v1.12.9
 
 [[repos.hooks]]
 id = "tombi-format"
@@ -145,7 +145,7 @@ args = ["--error-on-warnings"]
 # ryl lints YAML and forbids flow sequences and mappings.
 [[repos]]
 repo = "https://github.com/owenlamont/ryl-pre-commit"
-rev = "60eaccd1b443ccc321b11acfb1ec44787d3ce72a" # frozen: v0.30.1
+rev = "546863b259a899bc5020f31ab1f3adbafbec7933" # frozen: v0.31.0
 
 [[repos.hooks]]
 id = "ryl-check"
@@ -178,7 +178,7 @@ args = ["--pedantic"]
 
 [[repos]]
 repo = "https://github.com/shellcheck-py/shellcheck-py"
-rev = "a6564f5d57444e123433a5c9af733e3975c77229" # frozen: v0.11.0.1-1
+rev = "8dc88d495a00d8777322d609d3bbeb32fe16bfda" # frozen: v0.12.0.1
 
 [[repos.hooks]]
 id = "shellcheck"
