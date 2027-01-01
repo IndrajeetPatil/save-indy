@@ -301,9 +301,6 @@ export default defineConfig({
       "import/group-exports": "off",
       "unicorn/no-null": "off",
       "no-undefined": "off",
-      // A const object and its union type share a name by design; the type
-      // checker still rejects genuine redeclarations.
-      "no-redeclare": "off",
 
       // Obsolete for an ESNext target with native async/await, optional
       // chaining, and object spread.
@@ -370,8 +367,6 @@ export default defineConfig({
           "vitest/consistent-test-filename": "off",
           "vitest/prefer-each": "off",
           "no-magic-numbers": "off",
-          // Playwright steps must run sequentially within a page.
-          "no-await-in-loop": "off",
           // The fixture reads the question bank in src to know right answers.
           "import/no-relative-parent-imports": "off",
         },
@@ -387,7 +382,7 @@ export default defineConfig({
           "node/no-process-env": "off",
           "import/no-nodejs-modules": "off",
           "no-console": "off",
-          // Polling a server and reusing one browser page are sequential.
+          // Polling a server and steps on one browser page are sequential.
           "no-await-in-loop": "off",
         },
       },

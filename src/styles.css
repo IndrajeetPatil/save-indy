@@ -243,7 +243,6 @@ code {
 .stat-label {
   display: flex;
   align-items: center;
-  font-size: 1rem;
 }
 
 .stat-label,
@@ -407,10 +406,6 @@ code {
   line-height: 1.4;
 }
 
-.question:focus {
-  outline: none;
-}
-
 .answers {
   display: grid;
   gap: 0.6rem;
@@ -548,6 +543,7 @@ kbd {
   line-height: 1.5;
 }
 
+.question:focus,
 .result:focus {
   outline: none;
 }
@@ -608,9 +604,6 @@ kbd {
 
 .privacy-card {
   padding: clamp(1.25rem, 3vw, 2.5rem);
-  background: var(--surface);
-  border: 3px solid var(--border);
-  box-shadow: var(--shadow);
 }
 
 .privacy-heading {
@@ -647,13 +640,11 @@ kbd {
 
 .privacy-section p {
   margin: 0.5rem 0 0;
-  color: var(--text);
 }
 
 .privacy-actions {
   margin-top: 2rem;
   display: flex;
-  justify-content: flex-start;
 }
 
 .privacy-actions .button {

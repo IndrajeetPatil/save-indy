@@ -12,14 +12,10 @@ import { loadMuted, saveMuted } from "./storage.ts";
 const reducedMotion = globalThis.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
-const scene = new Scene(
-  byId(document, "scene", HTMLCanvasElement),
-  reducedMotion,
-);
+const scene = new Scene(byId("scene", HTMLCanvasElement), reducedMotion);
 scene.start();
 
 startApp({
-  root: document,
   stage: scene,
   sound: new SoundEffects(loadMuted()),
   onMuteChange: saveMuted,

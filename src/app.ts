@@ -33,16 +33,12 @@ interface Stage {
 type Sound = Pick<SoundEffects, "muted" | "play">;
 
 interface AppOptions {
-  readonly root: Document;
   readonly stage: Stage;
   readonly sound: Sound;
   readonly onMuteChange: (muted: boolean) => void;
   readonly bank: readonly Question[];
   readonly random?: () => number;
 }
-
-/** Keys 1-4 pick the matching answer. */
-const ANSWER_KEYS: readonly string[] = ["1", "2", "3", "4"];
 
 /**
  * @param state - Game state right after an answer.
@@ -71,20 +67,16 @@ function isPlainKey(event: KeyboardEvent): boolean {
  */
 class App {
   readonly #view: View;
-  readonly #stage: Stage;
-  readonly #sound: Sound;
   readonly #options: AppOptions;
   #level: Level = "beginner";
   #game: GameState | null = null;
 
   public constructor(options: AppOptions) {
     this.#options = options;
-    this.#view = findView(options.root);
-    this.#stage = options.stage;
-    this.#sound = options.sound;
+    this.#view = findView();
     this.#bindEvents();
     renderLevels(this.#view, options.bank, this.#level);
-    renderMute(this.#view, this.#sound.muted);
+    renderMute(this.#view, options.sound.muted);
     this.#reset();
   }
 
@@ -123,7 +115,7 @@ class App {
 
   #showThreat(threat: number, cue: Cue): void {
     renderStats(this.#view, threat);
-    this.#stage.update(threat, cue);
+    this.#options.stage.update(threat, cue);
   }
 
   #begin(): void {
@@ -149,7 +141,7 @@ class App {
     const game = answer(asked, choice);
     this.#game = game;
     const cue = cueFor(game);
-    this.#sound.play(cue);
+    this.#options.sound.play(cue);
     this.#showThreat(game.threat, cue);
     renderFeedback(this.#view, game);
     this.#view.next.focus();
@@ -172,23 +164,26 @@ class App {
   }
 
   #toggleMute(): void {
-    this.#sound.muted = !this.#sound.muted;
-    renderMute(this.#view, this.#sound.muted);
-    this.#options.onMuteChange(this.#sound.muted);
+    const { sound, onMuteChange } = this.#options;
+    sound.muted = !sound.muted;
+    renderMute(this.#view, sound.muted);
+    onMuteChange(sound.muted);
   }
 
   #onKey(event: KeyboardEvent): void {
-    const index = ANSWER_KEYS.indexOf(event.key);
-    if (index === -1 || !isPlainKey(event)) {
-      return;
+    if (isPlainKey(event)) {
+      [...this.#view.answers.querySelectorAll("button")]
+        .find(
+          (button) => button.getAttribute("aria-keyshortcuts") === event.key,
+        )
+        ?.click();
     }
-    [...this.#view.answers.querySelectorAll("button")][index]?.click();
   }
 }
 
 /**
  * Start the game on a page.
- * @param options - Document, scene, sound, and optional test seams.
+ * @param options - Scene, sound, questions, and an optional test seam.
  * @returns The running game.
  */
 function startApp(options: AppOptions): App {

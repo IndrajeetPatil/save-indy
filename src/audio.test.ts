@@ -41,29 +41,24 @@ describe(SoundEffects, () => {
     expect(created).toHaveBeenCalledOnce();
   });
 
-  test("resumes a context the browser suspended or interrupted", () => {
-    vi.spyOn(BaseAudioContext.prototype, "state", "get").mockReturnValue(
-      "suspended",
-    );
-    const resume = vi.spyOn(AudioContext.prototype, "resume");
-    const sound = new SoundEffects(false);
+  test.each([
+    { state: "suspended", resumes: 1 },
+    { state: "interrupted", resumes: 1 },
+    { state: "running", resumes: 0 },
+  ] as const)(
+    "resumes a $state context $resumes times",
+    ({ state, resumes }) => {
+      vi.spyOn(BaseAudioContext.prototype, "state", "get").mockReturnValue(
+        state,
+      );
+      const resume = vi.spyOn(AudioContext.prototype, "resume");
+      const sound = new SoundEffects(false);
 
-    sound.play("correct");
+      sound.play("correct");
 
-    expect(resume).toHaveBeenCalledOnce();
-  });
-
-  test("leaves a running context alone", () => {
-    vi.spyOn(BaseAudioContext.prototype, "state", "get").mockReturnValue(
-      "running",
-    );
-    const resume = vi.spyOn(AudioContext.prototype, "resume");
-    const sound = new SoundEffects(false);
-
-    sound.play("correct");
-
-    expect(resume).not.toHaveBeenCalled();
-  });
+      expect(resume).toHaveBeenCalledTimes(resumes);
+    },
+  );
 
   test("builds the temple reverb once and shares it across effects", () => {
     const reverbs = vi.spyOn(globalThis, "ConvolverNode");

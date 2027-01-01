@@ -15,7 +15,7 @@ const makeScene = (reducedMotion = false) => {
   return { canvas, scene: new Scene(canvas, reducedMotion) };
 };
 
-const countTransparent = (data: Uint8ClampedArray | readonly number[]) =>
+const countTransparent = (data: Uint8ClampedArray) =>
   data.filter((value, index) => index % 4 === 3 && value < 255).length;
 
 // Pixels whose red, green, and blue all exceed 160 read as near-white.
@@ -24,15 +24,6 @@ const countBright = (data: Uint8ClampedArray) =>
     (_value, index) =>
       index % 4 === 0 && Math.min(...data.slice(index, index + 3)) > 160,
   ).length;
-
-/** Threat that each cue animates towards. */
-const THREAT_FOR: Record<Cue, number> = {
-  reset: 70,
-  correct: 70,
-  wrong: 70,
-  won: 0,
-  lost: 70,
-};
 
 // The top of the left and right two-pixel columns, clear of any actor.
 const edgePixels = (canvas: HTMLCanvasElement) => {
@@ -44,8 +35,7 @@ const edgePixels = (canvas: HTMLCanvasElement) => {
 };
 
 const pixels = (canvas: HTMLCanvasElement) =>
-  canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height)
-    .data ?? [];
+  context2d(canvas).getImageData(0, 0, canvas.width, canvas.height).data;
 
 describe(context2d, () => {
   test("fails loudly when the browser has no 2D canvas", () => {
@@ -105,7 +95,7 @@ describe(Scene, () => {
   test("animates moves over time unless motion is reduced", () => {
     const animated = makeScene().scene;
     const reduced = makeScene(true).scene;
-    for (const { scene } of [{ scene: animated }, { scene: reduced }]) {
+    for (const scene of [animated, reduced]) {
       scene.render(0);
       scene.update(100, "wrong");
       scene.render(0.05);
@@ -143,7 +133,7 @@ describe(Scene, () => {
       scene.render(0);
       const before = pixels(canvas).join(",");
 
-      scene.update(THREAT_FOR[cue], cue);
+      scene.update(70, cue);
       for (let seconds = 0; seconds <= 1.5; seconds += 0.05) {
         scene.render(seconds);
       }
