@@ -1,33 +1,4 @@
-import type { Palette } from "./pixels.ts";
-
 /** Original artwork for this game, drawn as pixel rows. */
-export const PALETTE: Palette = {
-  // Explorer
-  k: "#1a120b",
-  h: "#8a5c34",
-  H: "#5e3d20",
-  B: "#2b1a0e",
-  s: "#e8b48a",
-  S: "#c48a62",
-  e: "#1a120b",
-  m: "#a87458",
-  w: "#ddc99a",
-  j: "#8f5b30",
-  g: "#3b2614",
-  y: "#f0c75a",
-  p: "#6e6450",
-  P: "#544c3c",
-  b: "#3a2a1c",
-  // Snake
-  G: "#5daa3f",
-  D: "#2f6b25",
-  Y: "#e2cf5a",
-  E: "#ffe94d",
-  // Idol
-  o: "#e8b93c",
-  O: "#7a4a12",
-  L: "#fff1a8",
-};
 
 export const COLOURS = {
   outline: "#1a120b",
@@ -50,6 +21,34 @@ export const COLOURS = {
   torch: "#3a2414",
   dust: "rgba(255, 236, 200, 0.55)",
 } as const;
+
+/** The colour of each sprite character; any other character is transparent. */
+export const PALETTE: Readonly<Record<string, string>> = {
+  // Explorer
+  k: COLOURS.outline,
+  h: "#8a5c34",
+  B: "#2b1a0e",
+  s: COLOURS.skin,
+  S: "#c48a62",
+  e: COLOURS.outline,
+  m: "#a87458",
+  w: "#ddc99a",
+  j: COLOURS.jacket,
+  g: "#3b2614",
+  y: "#f0c75a",
+  p: "#6e6450",
+  P: "#544c3c",
+  b: "#3a2a1c",
+  // Snake
+  G: "#5daa3f",
+  D: "#2f6b25",
+  Y: "#e2cf5a",
+  E: COLOURS.star,
+  // Idol
+  o: "#e8b93c",
+  O: "#7a4a12",
+  L: "#fff1a8",
+};
 
 /** The explorer without arms, which are drawn per pose; 16 x 27. */
 export const EXPLORER_BODY = [

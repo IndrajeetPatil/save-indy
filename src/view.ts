@@ -18,7 +18,6 @@ const LEVEL_NAMES: Record<Level, string> = {
 
 /** Every element the game updates, looked up once. */
 interface View {
-  readonly root: Document;
   readonly screens: Readonly<Record<ScreenName, HTMLElement>>;
   readonly announcer: HTMLElement;
   readonly mute: HTMLButtonElement;
@@ -43,42 +42,46 @@ interface View {
   readonly reviewList: HTMLOListElement;
 }
 
+const elementById = (id: string) => byId(id, HTMLElement);
+const buttonById = (id: string) => byId(id, HTMLButtonElement);
+
 /**
- * @param root - Document holding the game markup.
  * @returns References to every element the game updates.
  */
-function findView(root: Document): View {
-  const element = (id: string) => byId(root, id, HTMLElement);
-  const button = (id: string) => byId(root, id, HTMLButtonElement);
-  const list = (id: string) => byId(root, id, HTMLOListElement);
+function findView(): View {
   return {
-    root,
     screens: {
-      start: element("start-screen"),
-      question: element("question-screen"),
-      end: element("end-screen"),
+      start: elementById("start-screen"),
+      question: elementById("question-screen"),
+      end: elementById("end-screen"),
     },
-    announcer: element("announcer"),
-    mute: button("mute-toggle"),
-    startForm: byId(root, "start-form", HTMLFormElement),
-    levelOptions: element("level-options"),
-    threat: { meter: element("threat-meter"), value: element("threat-value") },
-    health: { meter: element("health-meter"), value: element("health-value") },
-    progress: element("progress"),
-    question: element("question"),
-    answers: list("answers"),
-    feedback: element("feedback"),
-    verdict: element("verdict"),
-    rightAnswer: element("right-answer"),
-    explanation: element("explanation"),
-    next: button("next-button"),
-    nextLabel: element("next-label"),
-    result: element("result"),
-    summary: element("summary"),
-    playAgain: button("play-again"),
-    changeLevel: button("change-level"),
-    review: element("review"),
-    reviewList: list("review-list"),
+    announcer: elementById("announcer"),
+    mute: buttonById("mute-toggle"),
+    startForm: byId("start-form", HTMLFormElement),
+    levelOptions: elementById("level-options"),
+    threat: {
+      meter: elementById("threat-meter"),
+      value: elementById("threat-value"),
+    },
+    health: {
+      meter: elementById("health-meter"),
+      value: elementById("health-value"),
+    },
+    progress: elementById("progress"),
+    question: elementById("question"),
+    answers: byId("answers", HTMLOListElement),
+    feedback: elementById("feedback"),
+    verdict: elementById("verdict"),
+    rightAnswer: elementById("right-answer"),
+    explanation: elementById("explanation"),
+    next: buttonById("next-button"),
+    nextLabel: elementById("next-label"),
+    result: elementById("result"),
+    summary: elementById("summary"),
+    playAgain: buttonById("play-again"),
+    changeLevel: buttonById("change-level"),
+    review: elementById("review"),
+    reviewList: byId("review-list", HTMLOListElement),
   };
 }
 
@@ -100,21 +103,17 @@ function showScreen(view: View, name: ScreenName): void {
  */
 function renderMute(view: View, muted: boolean): void {
   view.mute.setAttribute("aria-pressed", String(muted));
-  view.mute.replaceChildren(
-    makeIcon(view.root, muted ? "soundOff" : "soundOn"),
-  );
+  view.mute.replaceChildren(makeIcon(muted ? "soundOff" : "soundOn"));
 }
 
-function levelCard(view: View, level: Level, count: number) {
-  const label = make(view.root, "label", "level-card");
-  const input = make(view.root, "input", "level-input");
+function levelCard(level: Level, count: number) {
+  const label = make("label", "level-card");
+  const input = make("input", "level-input");
   input.type = "radio";
   input.name = "level";
   input.value = level;
-  const name = make(view.root, "span", "level-name");
-  name.textContent = LEVEL_NAMES[level];
-  const total = make(view.root, "span", "level-count");
-  total.textContent = `${count} questions`;
+  const name = make("span", "level-name", LEVEL_NAMES[level]);
+  const total = make("span", "level-count", `${count} questions`);
   label.append(input, name, total);
   return { label, input };
 }
@@ -132,7 +131,7 @@ function renderLevels(
 ): void {
   const cards = LEVELS.map((level) => {
     const count = bank.filter((question) => question.level === level).length;
-    const { label, input } = levelCard(view, level, count);
+    const { label, input } = levelCard(level, count);
     input.checked = level === selected;
     return label;
   });
@@ -148,15 +147,14 @@ function selectedLevel(view: View): Level | undefined {
   return LEVELS.find((level) => level === picked);
 }
 
-function answerButton(view: View, choice: string, position: number) {
-  const button = make(view.root, "button", "answer");
+function answerButton(choice: string, position: number) {
+  const button = make("button", "answer");
   button.type = "button";
   button.dataset["choice"] = choice;
   button.setAttribute("aria-keyshortcuts", String(position));
-  const key = make(view.root, "span", "answer-key");
-  key.textContent = String(position);
+  const key = make("span", "answer-key", String(position));
   key.setAttribute("aria-hidden", "true");
-  const text = make(view.root, "span", "answer-text");
+  const text = make("span", "answer-text");
   setRichText(text, choice);
   button.append(key, text);
   return button;
@@ -176,7 +174,7 @@ function renderQuestion(
   const { question, answers } = currentRound(state);
   view.progress.replaceChildren(
     `${LEVEL_NAMES[state.level]} · Q${state.index + 1} · `,
-    ...iconText(view.root, {
+    ...iconText({
       icon: "check",
       text: String(state.correct),
       hidden: "correct: ",
@@ -184,8 +182,8 @@ function renderQuestion(
   );
   setRichText(view.question, question.prompt);
   const items = answers.map((choice, index) => {
-    const item = make(view.root, "li", "answer-item");
-    const button = answerButton(view, choice, index + 1);
+    const item = make("li", "answer-item");
+    const button = answerButton(choice, index + 1);
     button.addEventListener("click", () => {
       onAnswer(choice);
     });
@@ -206,10 +204,8 @@ function markAnswer(button: HTMLButtonElement, mark: keyof typeof MARKS) {
   button.classList.add(`is-${mark}`);
   button
     .querySelector(".answer-key")
-    ?.replaceChildren(makeIcon(button.ownerDocument, MARKS[mark].icon));
-  const label = make(button.ownerDocument, "span", "visually-hidden");
-  label.textContent = MARKS[mark].label;
-  button.append(label);
+    ?.replaceChildren(makeIcon(MARKS[mark].icon));
+  button.append(make("span", "visually-hidden", MARKS[mark].label));
 }
 
 function markAnswers(view: View, correct: string, choice: string | null) {
@@ -242,14 +238,14 @@ function renderFeedback(view: View, state: GameState): void {
   const mark = isCorrect ? "correct" : "wrong";
   markAnswers(view, question.correct, state.choice);
   view.verdict.replaceChildren(
-    ...iconText(view.root, {
+    ...iconText({
       icon: MARKS[mark].icon,
       text: MARKS[mark].verdict,
     }),
   );
   view.verdict.dataset["result"] = mark;
   view.rightAnswer.replaceChildren(
-    ...iconText(view.root, {
+    ...iconText({
       icon: "check",
       text: question.correct,
       hidden: "Right answer: ",

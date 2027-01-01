@@ -46,7 +46,7 @@ _Save Indy!_ is a TypeScript single-page app built with
 | `public/`                               | Icons, manifest, social image, sitemap, `llms.txt`, 404 page, and the old-URL redirect |
 | `stylelint.config.ts`                   | CSS quality rules and their measured limits                                            |
 | `scripts/render-assets.ts`              | Renders the PNG icons and social image from the game                                   |
-| `hextools/`                             | R script that renders the hex sticker logo                                             |
+| `hextools/`                             | Python script that renders the hex sticker logo                                        |
 | `docs/`                                 | This guide and the images the README uses                                              |
 
 ## Quality gates
@@ -150,7 +150,7 @@ and social networks read is static and lives in `index.html` and `public/`.
 | `VideoGame` and `BreadcrumbList` structured data (JSON-LD) | `index.html` head                                                                   |
 | Summary for readers and crawlers without JavaScript        | `<noscript>` on the start screen                                                    |
 | [llms.txt](https://llmstxt.org/) for AI assistants         | `public/llms.txt`, linked with `rel="describedby"`                                  |
-| Sitemap                                                    | `public/sitemap.xml`, one URL                                                       |
+| Sitemap                                                    | `public/sitemap.xml`                                                                |
 | Not-found page (`noindex`, links back to the game)         | `public/404.html`, which GitHub Pages serves with a 404 status for any unknown path |
 
 Keep the head, the `<noscript>` summary and `llms.txt` in step with the

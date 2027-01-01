@@ -1,4 +1,4 @@
-import { COLOURS, IDOL, PALETTE } from "./art.ts";
+import { COLOURS, IDOL } from "./art.ts";
 import { context2d, makeCanvas, paintSprite, seededRandom } from "./pixels.ts";
 import type { Point } from "./pixels.ts";
 
@@ -113,7 +113,7 @@ function paintTorchBracket(context: Paint, x: number, y: number): void {
   context.fillStyle = COLOURS.torch;
   context.fillRect(x - 1, y + 3, 3, 8);
   context.fillRect(x - 3, y + 2, 7, 2);
-  context.fillStyle = "#1a120b";
+  context.fillStyle = COLOURS.outline;
   context.fillRect(x - 3, y + 4, 7, 1);
 }
 
@@ -187,7 +187,7 @@ function paintPedestal(context: Paint): void {
   context.fillStyle = STONE_SHADOW;
   context.fillRect(x, top + 3, width, 1);
   context.fillRect(x + width - 3, top + 3, 3, FLOOR_Y - top - 3);
-  context.drawImage(paintSprite(IDOL, PALETTE), x + 4, top - IDOL.length);
+  context.drawImage(paintSprite(IDOL), x + 4, top - IDOL.length);
 }
 
 /**

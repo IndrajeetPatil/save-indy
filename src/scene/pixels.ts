@@ -1,5 +1,4 @@
-/** Maps sprite characters to CSS colours; any other character is transparent. */
-type Palette = Readonly<Record<string, string>>;
+import { PALETTE } from "./art.ts";
 
 interface Point {
   readonly x: number;
@@ -30,15 +29,12 @@ function makeCanvas(width: number, height: number): HTMLCanvasElement {
   return canvas;
 }
 
-function paintRow(
-  context: CanvasRenderingContext2D,
-  line: { readonly row: string; readonly y: number; readonly palette: Palette },
-) {
-  for (let x = 0; x < line.row.length; x += 1) {
-    const colour = line.palette[line.row.charAt(x)];
+function paintRow(context: CanvasRenderingContext2D, row: string, y: number) {
+  for (let x = 0; x < row.length; x += 1) {
+    const colour = PALETTE[row.charAt(x)];
     if (colour !== undefined) {
       context.fillStyle = colour;
-      context.fillRect(x, line.y, 1, 1);
+      context.fillRect(x, y, 1, 1);
     }
   }
 }
@@ -47,18 +43,14 @@ function paintRow(
  * Paint pixel art described as rows of palette characters onto a new canvas,
  * so each frame can draw it with a single `drawImage`.
  * @param rows - Strings of equal length, one per pixel row.
- * @param palette - Colour for each character.
  * @returns A canvas holding the sprite.
  */
-function paintSprite(
-  rows: readonly string[],
-  palette: Palette,
-): HTMLCanvasElement {
+function paintSprite(rows: readonly string[]): HTMLCanvasElement {
   const width = Math.max(...rows.map((row) => row.length));
   const canvas = makeCanvas(width, rows.length);
   const context = context2d(canvas);
   for (const [y, row] of rows.entries()) {
-    paintRow(context, { row, y, palette });
+    paintRow(context, row, y);
   }
   return canvas;
 }
@@ -104,5 +96,5 @@ function seededRandom(seed: number): () => number {
   };
 }
 
-export type { Palette, Point };
+export type { Point };
 export { context2d, makeCanvas, paintSprite, pixelLine, seededRandom };

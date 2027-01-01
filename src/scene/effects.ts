@@ -121,4 +121,4 @@ function drawDust(context: CanvasRenderingContext2D, time: number): void {
   }
 }
 
-export { drawDust, drawSparkles, drawTorches, drawWhip };
+export { WHIP_REACH_SECONDS, drawDust, drawSparkles, drawTorches, drawWhip };

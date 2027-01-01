@@ -7,7 +7,7 @@
  */
 export function shuffle<Item>(
   items: readonly Item[],
-  random: () => number = Math.random,
+  random: () => number,
 ): Item[] {
   return items
     .map((item) => ({ item, key: random() }))

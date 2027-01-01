@@ -5,6 +5,8 @@ import page from "../index.html?raw";
 import { startApp } from "./app.ts";
 import type { Sound } from "./app.ts";
 import { STEPS_TO_WIN } from "./config.ts";
+import type { Level } from "./config.ts";
+import { byId } from "./dom.ts";
 import { inlineIcons } from "./icons.ts";
 import type { Question } from "./questions.ts";
 
@@ -29,13 +31,7 @@ const BANK: readonly Question[] = [
 // Keeps answers in their written order, so the right one is always first.
 const inOrder = (): number => 0;
 
-const byId = (id: string): HTMLElement => {
-  const element = document.querySelector<HTMLElement>(`#${id}`);
-  if (element === null) {
-    throw new Error(`#${id} is missing`);
-  }
-  return element;
-};
+const elementById = (id: string): HTMLElement => byId(id, HTMLElement);
 
 const answers = (): HTMLButtonElement[] => [
   ...document.querySelectorAll<HTMLButtonElement>(".answer"),
@@ -48,7 +44,7 @@ const clickAnswer = (choice: string): void => {
 };
 
 const continueGame = (): void => {
-  byId("next-button").click();
+  elementById("next-button").click();
 };
 
 interface Fixture {
@@ -72,7 +68,6 @@ const setup = (bank: readonly Question[] = BANK): Fixture => {
   };
   const onMuteChange = vi.fn<(muted: boolean) => void>();
   startApp({
-    root: document,
     stage,
     sound,
     onMuteChange,
@@ -82,8 +77,14 @@ const setup = (bank: readonly Question[] = BANK): Fixture => {
   return { stage, sound, onMuteChange };
 };
 
-const start = (): void => {
-  byId("start-form").querySelector<HTMLButtonElement>("button")?.click();
+// Without a level, plays whichever one is already picked.
+const start = (level?: Level): void => {
+  if (level !== undefined) {
+    document
+      .querySelector<HTMLInputElement>(`input[value="${level}"]`)
+      ?.click();
+  }
+  elementById("start-form").querySelector<HTMLButtonElement>("button")?.click();
 };
 
 const playToEnd = (choice: string): void => {
@@ -102,7 +103,7 @@ const press = (key: string, options: KeyboardEventInit = {}): void => {
 
 export {
   answers,
-  byId,
+  elementById,
   clickAnswer,
   continueGame,
   playToEnd,
