@@ -21,7 +21,7 @@ describe("end screen", () => {
 
     playToEnd("right");
 
-    expect(sound.win).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenLastCalledWith("won");
     expect(stage.update).toHaveBeenCalledWith(0, "won");
     expect(document.activeElement).toBe(byId("result"));
   });
@@ -51,7 +51,7 @@ describe("end screen", () => {
 
     playToEnd("wrong 1");
 
-    expect(sound.lose).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenLastCalledWith("lost");
     expect(byId("result").textContent).toBe("The snake got Indy!");
     expect(byId("review").hidden).toBe(false);
     expect(byId("review-list").children).toHaveLength(STEPS_TO_WIN);

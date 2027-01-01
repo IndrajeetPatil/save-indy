@@ -1,10 +1,11 @@
 import { LEVELS } from "./config.ts";
 import type { Level } from "./config.ts";
 import { byId, make } from "./dom.ts";
-import { currentRound, outcome } from "./game.ts";
+import { currentRound, lastAnswerCorrect, outcome } from "./game.ts";
 import type { GameState } from "./game.ts";
 import type { Stat } from "./hud.ts";
 import { iconText, makeIcon } from "./icons.ts";
+import type { Question } from "./questions.ts";
 import { setRichText } from "./text.ts";
 
 type ScreenName = "start" | "question" | "end";
@@ -93,15 +94,6 @@ function showScreen(view: View, name: ScreenName): void {
 }
 
 /**
- * Announce a message to screen readers.
- * @param view - The game view.
- * @param message - Text to read out.
- */
-function announce(view: View, message: string): void {
-  view.announcer.textContent = message;
-}
-
-/**
  * Show the speaker icon that matches the sound setting.
  * @param view - The game view.
  * @param muted - Whether sound is off.
@@ -130,16 +122,17 @@ function levelCard(view: View, level: Level, count: number) {
 /**
  * Fill the level picker with one radio card per level.
  * @param view - The game view.
- * @param counts - Number of questions per level.
+ * @param bank - Every available question.
  * @param selected - Level to pre-select.
  */
 function renderLevels(
   view: View,
-  counts: Readonly<Record<Level, number>>,
+  bank: readonly Question[],
   selected: Level,
 ): void {
   const cards = LEVELS.map((level) => {
-    const { label, input } = levelCard(view, level, counts[level]);
+    const count = bank.filter((question) => question.level === level).length;
+    const { label, input } = levelCard(view, level, count);
     input.checked = level === selected;
     return label;
   });
@@ -203,14 +196,14 @@ function renderQuestion(
   view.feedback.hidden = true;
 }
 
-/** Icon and spoken text that mark an answer without relying on colour. */
+/** Icon and text that mark an answer without relying on colour. */
 const MARKS = {
-  correct: { icon: "check", label: " (right answer)" },
-  wrong: { icon: "cross", label: " (your answer)" },
+  correct: { icon: "check", label: " (right answer)", verdict: "Correct!" },
+  wrong: { icon: "cross", label: " (your answer)", verdict: "Wrong!" },
 } as const;
 
 function markAnswer(button: HTMLButtonElement, mark: keyof typeof MARKS) {
-  button.classList.add(mark === "correct" ? "is-correct" : "is-wrong");
+  button.classList.add(`is-${mark}`);
   button
     .querySelector(".answer-key")
     ?.replaceChildren(makeIcon(button.ownerDocument, MARKS[mark].icon));
@@ -231,22 +224,30 @@ function markAnswers(view: View, correct: string, choice: string | null) {
   }
 }
 
+// Screen readers hear the verdict, any revealed answer, and the explanation.
+function announceFeedback(view: View, isCorrect: boolean): void {
+  const { verdict, rightAnswer, explanation } = view;
+  const reveal = isCorrect ? "" : ` ${rightAnswer.textContent}`;
+  view.announcer.textContent = `${verdict.textContent}${reveal} ${explanation.textContent}`;
+}
+
 /**
- * Lock the answers, mark the right and wrong ones, and explain.
+ * Lock the answers, mark the right and wrong ones, explain, and announce it.
  * @param view - The game view.
  * @param state - Game state right after an answer.
  */
 function renderFeedback(view: View, state: GameState): void {
   const { question } = currentRound(state);
-  const isCorrect = state.choice === question.correct;
+  const isCorrect = lastAnswerCorrect(state);
+  const mark = isCorrect ? "correct" : "wrong";
   markAnswers(view, question.correct, state.choice);
   view.verdict.replaceChildren(
     ...iconText(view.root, {
-      icon: isCorrect ? "check" : "cross",
-      text: isCorrect ? "Correct!" : "Wrong!",
+      icon: MARKS[mark].icon,
+      text: MARKS[mark].verdict,
     }),
   );
-  view.verdict.dataset["result"] = isCorrect ? "correct" : "wrong";
+  view.verdict.dataset["result"] = mark;
   view.rightAnswer.replaceChildren(
     ...iconText(view.root, {
       icon: "check",
@@ -259,12 +260,12 @@ function renderFeedback(view: View, state: GameState): void {
   view.nextLabel.textContent =
     outcome(state) === "playing" ? "Next" : "Results";
   view.feedback.hidden = false;
+  announceFeedback(view, isCorrect);
 }
 
 export type { View };
 export { LEVEL_NAMES };
 export {
-  announce,
   findView,
   renderFeedback,
   renderLevels,

@@ -8,53 +8,52 @@ interface Stat {
   readonly value: HTMLElement;
 }
 
-/** Above this share of the scale a stat counts as high; at or below "low", low. */
-const HIGH_SHARE = 0.7;
-const LOW_SHARE = 0.4;
-const PERCENT = 100;
+/** Above "high" a stat counts as high; at or below "low", low. */
+const HIGH = 70;
+const LOW = 40;
 
 type Band = "low" | "mid" | "high";
 
-const STATE_BY_BAND: Record<
-  "highIsGood" | "highIsBad",
-  Record<Band, StatState>
-> = {
-  highIsGood: { low: "bad", mid: "warn", high: "good" },
-  highIsBad: { low: "good", mid: "warn", high: "bad" },
+const THREAT_STATES: Record<Band, StatState> = {
+  low: "good",
+  mid: "warn",
+  high: "bad",
+};
+const HEALTH_STATES: Record<Band, StatState> = {
+  low: "bad",
+  mid: "warn",
+  high: "good",
 };
 
-function band(share: number): Band {
-  if (share > HIGH_SHARE) {
+function band(value: number): Band {
+  if (value > HIGH) {
     return "high";
   }
-  return share <= LOW_SHARE ? "low" : "mid";
+  return value <= LOW ? "low" : "mid";
 }
 
-function statState(share: number, highIsGood: boolean): StatState {
-  return STATE_BY_BAND[highIsGood ? "highIsGood" : "highIsBad"][band(share)];
-}
-
-function renderStat(stat: Stat, value: number, highIsGood: boolean): void {
-  const clamped = Math.max(0, Math.min(value, MAX_STAT));
-  const share = clamped / MAX_STAT;
-  stat.meter.setAttribute("aria-valuenow", String(clamped));
-  stat.meter.dataset["state"] = statState(share, highIsGood);
-  stat.meter.style.setProperty("--fill", `${share * PERCENT}%`);
-  stat.value.textContent = String(clamped);
+function renderStat(
+  stat: Stat,
+  value: number,
+  states: Readonly<Record<Band, StatState>>,
+): void {
+  stat.meter.setAttribute("aria-valuenow", String(value));
+  stat.meter.dataset["state"] = states[band(value)];
+  stat.meter.style.setProperty("--fill", `${value}%`);
+  stat.value.textContent = String(value);
 }
 
 /**
+ * Show the threat, and the health it leaves Indy.
  * @param stats - The threat and health meters.
  * @param threat - Threat on the 0-100 scale.
- * @param health - Health on the 0-100 scale.
  */
 function renderStats(
   stats: { readonly threat: Stat; readonly health: Stat },
   threat: number,
-  health: number,
 ): void {
-  renderStat(stats.threat, threat, false);
-  renderStat(stats.health, health, true);
+  renderStat(stats.threat, threat, THREAT_STATES);
+  renderStat(stats.health, MAX_STAT - threat, HEALTH_STATES);
 }
 
 export type { Stat };

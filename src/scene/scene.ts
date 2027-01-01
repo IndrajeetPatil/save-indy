@@ -19,6 +19,9 @@ import type { Point } from "./pixels.ts";
 /** What just happened, which decides the animation to play. */
 type Cue = "reset" | "correct" | "wrong" | "won" | "lost";
 
+/** The cues that follow an answer, which also decide the sound. */
+type AnswerCue = Exclude<Cue, "reset">;
+
 const EXPLORER = { x: 72, y: FLOOR_Y + 7 - EXPLORER_HEIGHT } as const;
 const SNAKE_Y = FLOOR_Y + 4;
 /** Head x at threat 0 (off-screen) and at threat 100 (biting Indy). */
@@ -246,5 +249,5 @@ class Scene {
   }
 }
 
-export type { Cue };
+export type { AnswerCue, Cue };
 export { Scene };

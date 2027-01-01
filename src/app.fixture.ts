@@ -5,6 +5,7 @@ import page from "../index.html?raw";
 import { startApp } from "./app.ts";
 import type { Sound } from "./app.ts";
 import { STEPS_TO_WIN } from "./config.ts";
+import { inlineIcons } from "./icons.ts";
 import type { Question } from "./questions.ts";
 
 const question = (
@@ -58,17 +59,16 @@ interface Fixture {
   readonly onMuteChange: Mock<(muted: boolean) => void>;
 }
 
-// Pass `null` to leave the bank out and play with the real questions.
-const setup = (bank: readonly Question[] | null = BANK): Fixture => {
-  const parsed = new DOMParser().parseFromString(page, "text/html");
+const setup = (bank: readonly Question[] = BANK): Fixture => {
+  const parsed = new DOMParser().parseFromString(
+    inlineIcons(page),
+    "text/html",
+  );
   document.body.replaceChildren(...parsed.body.childNodes);
   const stage = { update: vi.fn<(threat: number, cue: string) => void>() };
   const sound: Sound = {
     muted: false,
-    whip: vi.fn<() => void>(),
-    hiss: vi.fn<() => void>(),
-    win: vi.fn<() => void>(),
-    lose: vi.fn<() => void>(),
+    play: vi.fn<(cue: string) => void>(),
   };
   const onMuteChange = vi.fn<(muted: boolean) => void>();
   startApp({
@@ -76,7 +76,7 @@ const setup = (bank: readonly Question[] | null = BANK): Fixture => {
     stage,
     sound,
     onMuteChange,
-    ...(bank === null ? {} : { bank }),
+    bank,
     random: inOrder,
   });
   return { stage, sound, onMuteChange };

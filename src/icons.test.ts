@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 
-import { fillIcons, iconMarkup, iconText, makeIcon } from "./icons.ts";
+import { iconText, inlineIcons, makeIcon } from "./icons.ts";
 
 describe(makeIcon, () => {
   test("draws a decorative SVG that assistive technology skips", () => {
@@ -13,24 +13,9 @@ describe(makeIcon, () => {
   });
 });
 
-describe(fillIcons, () => {
-  test("replaces known placeholders and leaves unknown ones alone", () => {
-    const known = document.createElement("span");
-    known.dataset["icon"] = "bug";
-    const unknown = document.createElement("span");
-    unknown.dataset["icon"] = "dragon";
-    document.body.replaceChildren(known, unknown);
-
-    fillIcons(document);
-
-    expect(document.body.querySelectorAll("svg.icon")).toHaveLength(1);
-    expect(document.body.contains(unknown)).toBe(true);
-  });
-});
-
-describe(iconMarkup, () => {
-  test("renders the same decorative SVG as markup for the build", () => {
-    const markup = String(iconMarkup("bug"));
+describe(inlineIcons, () => {
+  test("draws the same icon as markup, for the build", () => {
+    const markup = inlineIcons('<span data-icon="bug"></span>');
 
     const parsed = new DOMParser().parseFromString(markup, "text/html").body
       .firstElementChild;
@@ -38,8 +23,10 @@ describe(iconMarkup, () => {
     expect(parsed?.isEqualNode(makeIcon(document, "bug"))).toBe(true);
   });
 
-  test("leaves unknown icon names to the caller", () => {
-    expect(iconMarkup("dragon")).toBeUndefined();
+  test("leaves placeholders with unknown names alone", () => {
+    const unknown = '<span data-icon="dragon"></span>';
+
+    expect(inlineIcons(unknown)).toBe(unknown);
   });
 });
 

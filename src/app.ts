@@ -11,12 +11,9 @@ import {
 } from "./game.ts";
 import type { GameState } from "./game.ts";
 import { renderStats } from "./hud.ts";
-import { fillIcons } from "./icons.ts";
-import { QUESTIONS } from "./questions.ts";
 import type { Question } from "./questions.ts";
-import type { Cue } from "./scene/scene.ts";
+import type { AnswerCue, Cue } from "./scene/scene.ts";
 import {
-  announce,
   findView,
   renderFeedback,
   renderLevels,
@@ -33,14 +30,14 @@ interface Stage {
 }
 
 /** The sound effects the game plays; a stub can stand in for tests. */
-type Sound = Pick<SoundEffects, "muted" | "whip" | "hiss" | "win" | "lose">;
+type Sound = Pick<SoundEffects, "muted" | "play">;
 
 interface AppOptions {
   readonly root: Document;
   readonly stage: Stage;
   readonly sound: Sound;
   readonly onMuteChange: (muted: boolean) => void;
-  readonly bank?: readonly Question[];
+  readonly bank: readonly Question[];
   readonly random?: () => number;
 }
 
@@ -48,26 +45,10 @@ interface AppOptions {
 const ANSWER_KEYS: readonly string[] = ["1", "2", "3", "4"];
 
 /**
- * @param bank - Every available question.
- * @returns How many questions each level has.
- */
-function countByLevel(bank: readonly Question[]): Record<Level, number> {
-  const counts: Record<Level, number> = {
-    beginner: 0,
-    intermediate: 0,
-    advanced: 0,
-  };
-  for (const question of bank) {
-    counts[question.level] += 1;
-  }
-  return counts;
-}
-
-/**
  * @param state - Game state right after an answer.
  * @returns The animation and sound that the answer deserves.
  */
-function cueFor(state: GameState): Exclude<Cue, "reset"> {
+function cueFor(state: GameState): AnswerCue {
   const result = outcome(state);
   if (result === "won" || result === "lost") {
     return result;
@@ -93,19 +74,16 @@ class App {
   readonly #stage: Stage;
   readonly #sound: Sound;
   readonly #options: AppOptions;
-  readonly #bank: readonly Question[];
   #level: Level = "beginner";
   #game: GameState | null = null;
 
   public constructor(options: AppOptions) {
     this.#options = options;
-    fillIcons(options.root);
     this.#view = findView(options.root);
     this.#stage = options.stage;
     this.#sound = options.sound;
-    this.#bank = options.bank ?? QUESTIONS;
     this.#bindEvents();
-    renderLevels(this.#view, countByLevel(this.#bank), this.#level);
+    renderLevels(this.#view, options.bank, this.#level);
     renderMute(this.#view, this.#sound.muted);
     this.#reset();
   }
@@ -140,16 +118,23 @@ class App {
   #reset(): void {
     this.#game = null;
     showScreen(this.#view, "start");
-    renderStats(this.#view, START_STAT, START_STAT);
-    this.#stage.update(START_STAT, "reset");
+    this.#showThreat(START_STAT, "reset");
+  }
+
+  #showThreat(threat: number, cue: Cue): void {
+    renderStats(this.#view, threat);
+    this.#stage.update(threat, cue);
   }
 
   #begin(): void {
-    const game = createGame(this.#level, this.#bank, this.#options.random);
+    const game = createGame(
+      this.#level,
+      this.#options.bank,
+      this.#options.random,
+    );
     this.#game = game;
     showScreen(this.#view, "question");
-    renderStats(this.#view, game.threat, game.health);
-    this.#stage.update(game.threat, "reset");
+    this.#showThreat(game.threat, "reset");
     this.#ask(game);
   }
 
@@ -164,17 +149,9 @@ class App {
     const game = answer(asked, choice);
     this.#game = game;
     const cue = cueFor(game);
-    this.#playSound(cue);
-    this.#stage.update(game.threat, cue);
-    renderStats(this.#view, game.threat, game.health);
+    this.#sound.play(cue);
+    this.#showThreat(game.threat, cue);
     renderFeedback(this.#view, game);
-    const { verdict, rightAnswer, explanation } = this.#view;
-    const reveal =
-      rightAnswer.hidden === true ? "" : ` ${rightAnswer.textContent}`;
-    announce(
-      this.#view,
-      `${verdict.textContent}${reveal} ${explanation.textContent}`,
-    );
     this.#view.next.focus();
   }
 
@@ -183,32 +160,15 @@ class App {
     if (game === null) {
       return;
     }
-    if (outcome(game) === "playing") {
+    const result = outcome(game);
+    if (result === "playing") {
       this.#game = nextQuestion(game);
       this.#ask(this.#game);
       return;
     }
-    renderEnd(this.#view, game);
+    renderEnd(this.#view, game, result);
     showScreen(this.#view, "end");
     this.#view.result.focus();
-  }
-
-  #playSound(cue: Exclude<Cue, "reset">): void {
-    const effects: Record<Exclude<Cue, "reset">, () => void> = {
-      correct: () => {
-        this.#sound.whip();
-      },
-      wrong: () => {
-        this.#sound.hiss();
-      },
-      won: () => {
-        this.#sound.win();
-      },
-      lost: () => {
-        this.#sound.lose();
-      },
-    };
-    effects[cue]();
   }
 
   #toggleMute(): void {

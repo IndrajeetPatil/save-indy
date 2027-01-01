@@ -1,7 +1,8 @@
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
-import { iconMarkup } from "./src/icons.ts";
+import { GOOGLE_TAG } from "./src/analytics.ts";
+import { inlineIcons } from "./src/icons.ts";
 
 // Keep the `fmt` and `lint` blocks as plain literals, without variables, spreads,
 // or function calls: `vp check`, `vp fmt`, and `vp lint` then read them without
@@ -12,7 +13,6 @@ const isCI = Boolean(process.env["CI"]);
 
 // Google Analytics hosts, from Google's CSP guide for Analytics without Ads
 // features: https://developers.google.com/tag-platform/security/guides/csp
-const GOOGLE_TAG = "https://www.googletagmanager.com";
 const GOOGLE_ANALYTICS = "https://*.google-analytics.com";
 const GOOGLE = "https://*.google.com";
 
@@ -47,17 +47,9 @@ const contentSecurityPolicy = () => ({
   ],
 });
 
-// Icons are written into the HTML when it is served or built, so the page
-// renders complete without waiting for scripts and nothing shifts on load.
-const ICON_PLACEHOLDER = /<span data-icon="(?<name>\w+)"><\/span\s*>/gu;
-
-const inlineIcons = () => ({
+const iconPlugin = () => ({
   name: "inline-icons",
-  transformIndexHtml: (html: string) =>
-    html.replaceAll(
-      ICON_PLACEHOLDER,
-      (placeholder: string, name: string) => iconMarkup(name) ?? placeholder,
-    ),
+  transformIndexHtml: (html: string) => inlineIcons(html),
 });
 
 // The heading font affects layout, so fetch it with the HTML instead of after
@@ -91,7 +83,7 @@ export default defineConfig({
   // portable to any host and path.
   base: "./",
   plugins: lazyPlugins(() => [
-    inlineIcons(),
+    iconPlugin(),
     preloadFont(),
     contentSecurityPolicy(),
   ]),

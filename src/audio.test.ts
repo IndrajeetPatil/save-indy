@@ -6,10 +6,10 @@ import { SoundEffects } from "./audio.ts";
 const trackContexts = () => vi.spyOn(globalThis, "AudioContext");
 
 const playAll = (sound: SoundEffects) => {
-  sound.whip();
-  sound.hiss();
-  sound.win();
-  sound.lose();
+  sound.play("correct");
+  sound.play("wrong");
+  sound.play("won");
+  sound.play("lost");
 };
 
 // Give the browser Safari's Audio Session API for the length of one test.
@@ -48,7 +48,7 @@ describe(SoundEffects, () => {
     const resume = vi.spyOn(AudioContext.prototype, "resume");
     const sound = new SoundEffects(false);
 
-    sound.whip();
+    sound.play("correct");
 
     expect(resume).toHaveBeenCalledOnce();
   });
@@ -60,7 +60,7 @@ describe(SoundEffects, () => {
     const resume = vi.spyOn(AudioContext.prototype, "resume");
     const sound = new SoundEffects(false);
 
-    sound.whip();
+    sound.play("correct");
 
     expect(resume).not.toHaveBeenCalled();
   });
@@ -81,7 +81,7 @@ describe(SoundEffects, () => {
 
     expect(audioSession.type).toBe("auto");
 
-    sound.whip();
+    sound.play("correct");
 
     expect(audioSession.type).toBe("playback");
   });
@@ -97,10 +97,10 @@ describe(SoundEffects, () => {
   test("can be muted after playing", () => {
     const created = trackContexts();
     const sound = new SoundEffects(false);
-    sound.whip();
+    sound.play("correct");
 
     sound.muted = true;
-    sound.hiss();
+    sound.play("wrong");
 
     expect(sound.muted).toBe(true);
     expect(created).toHaveBeenCalledOnce();

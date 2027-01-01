@@ -5,6 +5,7 @@ import { startAnalytics } from "./analytics.ts";
 import { startApp } from "./app.ts";
 import { SoundEffects } from "./audio.ts";
 import { byId } from "./dom.ts";
+import { QUESTIONS } from "./questions.ts";
 import { Scene } from "./scene/scene.ts";
 import { loadMuted, saveMuted } from "./storage.ts";
 
@@ -22,6 +23,7 @@ startApp({
   stage: scene,
   sound: new SoundEffects(loadMuted()),
   onMuteChange: saveMuted,
+  bank: QUESTIONS,
 });
 
 startAnalytics(document, globalThis.location.hostname, globalThis);

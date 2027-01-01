@@ -1,5 +1,4 @@
 import { make } from "./dom.ts";
-import { outcome } from "./game.ts";
 import type { GameState, Outcome } from "./game.ts";
 import { iconText } from "./icons.ts";
 import type { Question } from "./questions.ts";
@@ -7,9 +6,9 @@ import { setRichText } from "./text.ts";
 import { LEVEL_NAMES } from "./view.ts";
 import type { View } from "./view.ts";
 
-// The end screen only shows once a game is over, so "playing" never displays.
-const RESULTS: Record<Outcome, string> = {
-  playing: "",
+type Ending = Exclude<Outcome, "playing">;
+
+const RESULTS: Record<Ending, string> = {
   won: "You saved Indy!",
   lost: "The snake got Indy!",
   "out-of-questions": "Out of questions! Indy is still trapped.",
@@ -39,9 +38,9 @@ function reviewItem(root: Document, question: Question): HTMLLIElement {
  * Show how the round ended, the score, and the questions to revisit.
  * @param view - The game view.
  * @param state - Final game state.
+ * @param result - How the round ended.
  */
-function renderEnd(view: View, state: GameState): void {
-  const result = outcome(state);
+function renderEnd(view: View, state: GameState, result: Ending): void {
   const answered = state.index + 1;
   const percent = Math.round((state.correct / answered) * PERCENT);
   view.result.textContent = RESULTS[result];

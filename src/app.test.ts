@@ -32,8 +32,8 @@ describe("start screen", () => {
     expect(byId("start-screen").hidden).toBe(false);
   });
 
-  test("plays the real question bank unless given another", () => {
-    setup(null);
+  test("counts the real question bank", () => {
+    setup(QUESTIONS);
 
     const counts = [...document.querySelectorAll(".level-count")].map(
       (count) => count.textContent,
@@ -93,7 +93,7 @@ describe("answering", () => {
 
     clickAnswer("right");
 
-    expect(sound.whip).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenCalledExactlyOnceWith("correct");
     expect(stage.update).toHaveBeenLastCalledWith(40, "correct");
     expect({
       threat: byId("threat-meter").getAttribute("aria-valuenow"),
@@ -126,7 +126,7 @@ describe("answering", () => {
 
     clickAnswer("wrong 2");
 
-    expect(sound.hiss).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenCalledExactlyOnceWith("wrong");
     expect(stage.update).toHaveBeenLastCalledWith(60, "wrong");
     expect(document.querySelector(".is-wrong")?.textContent).toContain(
       "wrong 2",
@@ -142,11 +142,11 @@ describe("answering", () => {
     press("1", { ctrlKey: true });
     press("x");
 
-    expect(sound.whip).not.toHaveBeenCalled();
+    expect(sound.play).not.toHaveBeenCalled();
 
     press("1");
 
-    expect(sound.whip).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenCalledExactlyOnceWith("correct");
   });
 
   test("number keys do nothing while focus is elsewhere", () => {
@@ -157,7 +157,7 @@ describe("answering", () => {
 
     press("1");
 
-    expect(sound.whip).not.toHaveBeenCalled();
+    expect(sound.play).not.toHaveBeenCalled();
     expect(byId("feedback").hidden).toBe(true);
   });
 
