@@ -1,10 +1,8 @@
-import { NOISE_SECONDS } from "./mixer.ts";
 import type { Mixer } from "./mixer.ts";
+import { WHIP_REACH_SECONDS } from "./scene/effects.ts";
 
 const SILENT_GAIN = 0.0001;
 
-/** The whoosh lasts as long as the drawn whip takes to reach the snake. */
-const WHOOSH_SECONDS = 0.12;
 const WHOOSH_ATTACK_SECONDS = 0.1;
 const WHOOSH_GAIN = 0.22;
 const WHOOSH_FILTER_START_HZ = 500;
@@ -134,7 +132,7 @@ function playNoise(mixer: Mixer, filter: AudioNode, envelope: Envelope): void {
   source.connect(filter).connect(gain).connect(mixer.output);
   // A random slice keeps repeated effects from sounding identical.
   const seconds = envelope.end - envelope.start;
-  source.start(envelope.start, Math.random() * (NOISE_SECONDS - seconds));
+  source.start(envelope.start, Math.random() * (noise.duration - seconds));
   source.stop(envelope.end);
 }
 
@@ -145,21 +143,21 @@ function playNoise(mixer: Mixer, filter: AudioNode, envelope: Envelope): void {
  */
 function playCrack(mixer: Mixer, start: number): void {
   const { context } = mixer;
-  // The lash swinging through the air.
+  // The lash swinging through the air, for as long as the drawn whip does.
   const whoosh = new BiquadFilterNode(context, { type: "bandpass", Q: 1.5 });
   whoosh.frequency.setValueAtTime(WHOOSH_FILTER_START_HZ, start);
   whoosh.frequency.exponentialRampToValueAtTime(
     WHOOSH_FILTER_END_HZ,
-    start + WHOOSH_SECONDS,
+    start + WHIP_REACH_SECONDS,
   );
   playNoise(mixer, whoosh, {
     start,
     peak: WHOOSH_GAIN,
-    end: start + WHOOSH_SECONDS,
+    end: start + WHIP_REACH_SECONDS,
     attack: WHOOSH_ATTACK_SECONDS,
   });
   // The tip breaking the sound barrier: a broadband snap with some body.
-  const snapAt = start + WHOOSH_SECONDS;
+  const snapAt = start + WHIP_REACH_SECONDS;
   const snap = new BiquadFilterNode(context, {
     type: "highpass",
     frequency: SNAP_FILTER_HZ,
@@ -170,10 +168,7 @@ function playCrack(mixer: Mixer, start: number): void {
     end: snapAt + SNAP_SECONDS,
     attack: SNAP_ATTACK_SECONDS,
   });
-  const thump = new OscillatorNode(context, {
-    type: "triangle",
-    frequency: THUMP_START_HZ,
-  });
+  const thump = new OscillatorNode(context, { type: "triangle" });
   thump.frequency.setValueAtTime(THUMP_START_HZ, snapAt);
   thump.frequency.exponentialRampToValueAtTime(
     THUMP_END_HZ,

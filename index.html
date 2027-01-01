@@ -250,7 +250,7 @@
               aria-valuemax="100"
               aria-valuenow="50"
             >
-              <div class="meter-fill threat-fill"></div>
+              <div class="meter-fill"></div>
             </div>
             <span
               class="stat-value"
@@ -277,7 +277,7 @@
               aria-valuemax="100"
               aria-valuenow="50"
             >
-              <div class="meter-fill health-fill"></div>
+              <div class="meter-fill"></div>
             </div>
             <span
               class="stat-value"
@@ -298,10 +298,7 @@
           id="announcer"
           aria-live="polite"
         ></p>
-        <div
-          class="screen"
-          id="start-screen"
-        >
+        <div id="start-screen">
           <p class="lead">
             Answer JavaScript questions to save Indy from the snake.
           </p>
@@ -313,10 +310,7 @@
               turn it on to play.
             </p>
           </noscript>
-          <form
-            class="start-form"
-            id="start-form"
-          >
+          <form id="start-form">
             <fieldset class="levels">
               <legend>Level</legend>
               <div
@@ -334,7 +328,6 @@
         </div>
 
         <div
-          class="screen"
           id="question-screen"
           hidden
         >
@@ -382,7 +375,6 @@
         </div>
 
         <div
-          class="screen"
           id="end-screen"
           hidden
         >
@@ -391,10 +383,7 @@
             id="result"
             tabindex="-1"
           ></h2>
-          <p
-            class="summary"
-            id="summary"
-          ></p>
+          <p id="summary"></p>
           <div class="end-actions">
             <button
               type="button"

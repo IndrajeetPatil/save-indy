@@ -3,7 +3,9 @@
 // same-origin module rather than an inline script, so the Content Security
 // Policy stays free of 'unsafe-inline'. Local runs and tests load nothing.
 const MEASUREMENT_ID = "G-3BQ49J7KYH";
-const TAG_URL = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+/** Origin of the tag, which the Content Security Policy must allow. */
+const GOOGLE_TAG = "https://www.googletagmanager.com";
+const TAG_URL = `${GOOGLE_TAG}/gtag/js?id=${MEASUREMENT_ID}`;
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
 /**
@@ -43,4 +45,4 @@ function startAnalytics(
   return true;
 }
 
-export { startAnalytics };
+export { GOOGLE_TAG, startAnalytics };

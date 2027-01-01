@@ -19,19 +19,19 @@ const config: Config = {
     ...recommended.rules,
 
     // Size: raw counts of what the stylesheet contains.
-    "projectwallace/max-file-size": 12_792,
-    "projectwallace/max-lines-of-code": 483,
-    "projectwallace/max-rules": 105,
+    "projectwallace/max-file-size": 12_605,
+    "projectwallace/max-lines-of-code": 476,
+    "projectwallace/max-rules": 104,
     "projectwallace/max-atrules": 3,
     "projectwallace/max-selectors": 116,
-    "projectwallace/max-declarations": 364,
+    "projectwallace/max-declarations": 357,
     "projectwallace/max-comments": 16,
     "projectwallace/max-comment-size": 1113,
     // The page embeds no data URIs; 1 byte is the smallest value allowed.
     "projectwallace/max-embedded-content-size": 1,
 
     // Complexity. The average rules only accept whole numbers, so they sit at
-    // the next integer above the measured 1.10, 3.47, and 1.68.
+    // the next integer above the measured 1.12, 3.43, and 1.68.
     "max-nesting-depth": 0,
     "selector-max-specificity": "0,3,0",
     "projectwallace/max-selector-complexity": 5,
@@ -44,14 +44,14 @@ const config: Config = {
     "projectwallace/max-important-ratio": 0,
     "projectwallace/max-spacing-resets": 13,
     "projectwallace/min-selector-uniqueness-ratio": 0.8534,
-    "projectwallace/min-declaration-uniqueness-ratio": 0.6373,
+    "projectwallace/min-declaration-uniqueness-ratio": 0.6442,
 
     // Design tokens: how many distinct values the design uses.
     "projectwallace/max-unique-colors": 23,
     "projectwallace/max-unique-color-formats": 4,
     "projectwallace/max-unique-custom-properties": 21,
     "projectwallace/max-unique-font-families": 3,
-    "projectwallace/max-unique-font-sizes": 15,
+    "projectwallace/max-unique-font-sizes": 14,
     "projectwallace/max-unique-line-heights": 4,
     "projectwallace/max-unique-units": 9,
     "projectwallace/max-unique-z-indexes": 1,

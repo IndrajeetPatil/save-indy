@@ -77,5 +77,5 @@ function createMixer(context: AudioContext): Mixer {
   return { context, output, noise };
 }
 
-export { NOISE_SECONDS, createMixer };
+export { createMixer };
 export type { Mixer };

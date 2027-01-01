@@ -5,23 +5,21 @@ import { startAnalytics } from "./analytics.ts";
 import { startApp } from "./app.ts";
 import { SoundEffects } from "./audio.ts";
 import { byId } from "./dom.ts";
+import { QUESTIONS } from "./questions.ts";
 import { Scene } from "./scene/scene.ts";
 import { loadMuted, saveMuted } from "./storage.ts";
 
 const reducedMotion = globalThis.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
-const scene = new Scene(
-  byId(document, "scene", HTMLCanvasElement),
-  reducedMotion,
-);
+const scene = new Scene(byId("scene", HTMLCanvasElement), reducedMotion);
 scene.start();
 
 startApp({
-  root: document,
   stage: scene,
   sound: new SoundEffects(loadMuted()),
   onMuteChange: saveMuted,
+  bank: QUESTIONS,
 });
 
 startAnalytics(document, globalThis.location.hostname, globalThis);

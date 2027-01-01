@@ -45,7 +45,6 @@ describe(createGame, () => {
     ).toBe(true);
     expect(state).toMatchObject({
       threat: START_STAT,
-      health: START_STAT,
       index: 0,
       correct: 0,
       choice: null,
@@ -68,24 +67,22 @@ describe(createGame, () => {
 });
 
 describe(answer, () => {
-  test("a right answer lowers the threat and restores health", () => {
+  test("a right answer lowers the threat", () => {
     const state = answer(createGame("beginner", BANK), "right");
 
     expect(state).toMatchObject({
       threat: START_STAT - STAT_STEP,
-      health: START_STAT + STAT_STEP,
       correct: 1,
     });
     expect(lastAnswerCorrect(state)).toBe(true);
   });
 
-  test("a wrong answer raises the threat, costs health, and is kept for review", () => {
+  test("a wrong answer raises the threat and is kept for review", () => {
     const start = createGame("beginner", BANK);
     const state = answer(start, "wrong 1");
 
     expect(state).toMatchObject({
       threat: START_STAT + STAT_STEP,
-      health: START_STAT - STAT_STEP,
       missed: [currentRound(start).question],
     });
     expect(lastAnswerCorrect(state)).toBe(false);
@@ -95,12 +92,6 @@ describe(answer, () => {
     const once = answer(createGame("beginner", BANK), "right");
 
     expect(answer(once, "wrong 1")).toBe(once);
-  });
-
-  test("never pushes a stat past the top of the scale", () => {
-    const high = { ...createGame("beginner", BANK), health: MAX_STAT };
-
-    expect(answer(high, "right").health).toBe(MAX_STAT);
   });
 });
 
@@ -122,7 +113,7 @@ describe(outcome, () => {
     );
 
     expect(outcome(state)).toBe("lost");
-    expect(state.health).toBe(0);
+    expect(state.threat).toBe(MAX_STAT);
   });
 
   test("runs out of questions when the last one leaves the game undecided", () => {

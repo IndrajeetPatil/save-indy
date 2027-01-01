@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, test } from "vite-plus/test";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
-  byId,
+  elementById,
   clickAnswer,
   continueGame,
   playToEnd,
@@ -10,10 +10,6 @@ import {
 } from "./app.fixture.ts";
 import { STEPS_TO_WIN } from "./config.ts";
 
-beforeEach(() => {
-  document.body.replaceChildren();
-});
-
 describe("end screen", () => {
   test("celebrates a win", () => {
     const { stage, sound } = setup();
@@ -21,9 +17,9 @@ describe("end screen", () => {
 
     playToEnd("right");
 
-    expect(sound.win).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenLastCalledWith("won");
     expect(stage.update).toHaveBeenCalledWith(0, "won");
-    expect(document.activeElement).toBe(byId("result"));
+    expect(document.activeElement).toBe(elementById("result"));
   });
 
   test("summarises a perfect round with nothing to revisit", () => {
@@ -33,10 +29,10 @@ describe("end screen", () => {
     playToEnd("right");
 
     expect({
-      shown: byId("end-screen").checkVisibility(),
-      result: byId("result").textContent,
-      summary: byId("summary").textContent,
-      review: byId("review").checkVisibility(),
+      shown: elementById("end-screen").checkVisibility(),
+      result: elementById("result").textContent,
+      summary: elementById("summary").textContent,
+      review: elementById("review").checkVisibility(),
     }).toStrictEqual({
       shown: true,
       result: "You saved Indy!",
@@ -51,26 +47,23 @@ describe("end screen", () => {
 
     playToEnd("wrong 1");
 
-    expect(sound.lose).toHaveBeenCalledOnce();
-    expect(byId("result").textContent).toBe("The snake got Indy!");
-    expect(byId("review").hidden).toBe(false);
-    expect(byId("review-list").children).toHaveLength(STEPS_TO_WIN);
-    expect(byId("review-list").textContent).toContain("Answer: right");
+    expect(sound.play).toHaveBeenLastCalledWith("lost");
+    expect(elementById("result").textContent).toBe("The snake got Indy!");
+    expect(elementById("review").hidden).toBe(false);
+    expect(elementById("review-list").children).toHaveLength(STEPS_TO_WIN);
+    expect(elementById("review-list").textContent).toContain("Answer: right");
   });
 
   test("admits when the questions run out", () => {
     setup();
-    document
-      .querySelector<HTMLInputElement>("input[value='advanced']")
-      ?.click();
-    start();
+    start("advanced");
 
     for (const choice of ["right", "wrong 1", "right"]) {
       clickAnswer(choice);
       continueGame();
     }
 
-    expect(byId("result").textContent).toMatch(/^Out of questions/u);
+    expect(elementById("result").textContent).toMatch(/^Out of questions/u);
   });
 
   test("plays the same level again", () => {
@@ -78,10 +71,12 @@ describe("end screen", () => {
     start();
     playToEnd("right");
 
-    byId("play-again").click();
+    elementById("play-again").click();
 
-    expect(byId("question-screen").hidden).toBe(false);
-    expect(byId("progress").textContent).toBe("Beginner · Q1 · correct: 0");
+    expect(elementById("question-screen").hidden).toBe(false);
+    expect(elementById("progress").textContent).toBe(
+      "Beginner · Q1 · correct: 0",
+    );
     expect(stage.update).toHaveBeenLastCalledWith(50, "reset");
   });
 
@@ -90,9 +85,9 @@ describe("end screen", () => {
     start();
     playToEnd("right");
 
-    byId("change-level").click();
+    elementById("change-level").click();
 
-    expect(byId("start-screen").hidden).toBe(false);
+    expect(elementById("start-screen").hidden).toBe(false);
     expect(document.activeElement).toBe(
       document.querySelector("input[value='beginner']"),
     );

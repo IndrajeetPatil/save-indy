@@ -17,8 +17,8 @@ interface GameState {
   readonly rounds: readonly Round[];
   /** Index of the question being asked, or answered last. */
   readonly index: number;
+  /** Threat on the 0-100 scale; health is whatever it leaves. */
   readonly threat: number;
-  readonly health: number;
   readonly correct: number;
   readonly missed: readonly Question[];
   /** The answer picked for the current question, or `null` before answering. */
@@ -52,7 +52,6 @@ function createGame(
     rounds,
     index: 0,
     threat: START_STAT,
-    health: START_STAT,
     correct: 0,
     missed: [],
     choice: null,
@@ -86,8 +85,7 @@ function answer(state: GameState, choice: string): GameState {
   const step = isCorrect ? -STAT_STEP : STAT_STEP;
   return {
     ...state,
-    threat: Math.min(state.threat + step, MAX_STAT),
-    health: Math.min(state.health - step, MAX_STAT),
+    threat: state.threat + step,
     correct: state.correct + (isCorrect ? 1 : 0),
     missed: isCorrect ? state.missed : [...state.missed, question],
     choice,
@@ -111,7 +109,7 @@ function outcome(state: GameState): Outcome {
   if (state.threat <= 0) {
     return "won";
   }
-  if (state.health <= 0) {
+  if (state.threat >= MAX_STAT) {
     return "lost";
   }
   const isLastQuestion = state.index >= state.rounds.length - 1;

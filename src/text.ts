@@ -18,13 +18,12 @@ export function setRichText(element: HTMLElement, text: string): void {
     element.textContent = text;
     return;
   }
-  const { ownerDocument } = element;
   element.replaceChildren(
     ...parts.map((part, index) => {
       if (!isCodePart(index)) {
-        return ownerDocument.createTextNode(part);
+        return part;
       }
-      const code = ownerDocument.createElement("code");
+      const code = document.createElement("code");
       code.textContent = part;
       return code;
     }),

@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, test } from "vite-plus/test";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   answers,
-  byId,
+  elementById,
   clickAnswer,
   continueGame,
   press,
@@ -11,10 +11,6 @@ import {
 } from "./app.fixture.ts";
 import { LEVELS } from "./config.ts";
 import { QUESTIONS } from "./questions.ts";
-
-beforeEach(() => {
-  document.body.replaceChildren();
-});
 
 describe("start screen", () => {
   test("offers every level with its question count", () => {
@@ -29,11 +25,11 @@ describe("start screen", () => {
       expect.stringContaining("0 questions"),
       expect.stringContaining("3 questions"),
     ]);
-    expect(byId("start-screen").hidden).toBe(false);
+    expect(elementById("start-screen").hidden).toBe(false);
   });
 
-  test("plays the real question bank unless given another", () => {
-    setup(null);
+  test("counts the real question bank", () => {
+    setup(QUESTIONS);
 
     const counts = [...document.querySelectorAll(".level-count")].map(
       (count) => count.textContent,
@@ -57,7 +53,7 @@ describe("start screen", () => {
 
     start();
 
-    expect(byId("progress").textContent).toContain("Beginner");
+    expect(elementById("progress").textContent).toContain("Beginner");
   });
 
   test("ignores the continue button before a game starts", () => {
@@ -66,22 +62,21 @@ describe("start screen", () => {
 
     continueGame();
 
-    expect(byId("start-screen").hidden).toBe(false);
+    expect(elementById("start-screen").hidden).toBe(false);
     expect(stage.update).not.toHaveBeenCalled();
   });
 
   test("starts the chosen level and focuses the question", () => {
     const { stage } = setup();
-    document
-      .querySelector<HTMLInputElement>("input[value='advanced']")
-      ?.click();
 
-    start();
+    start("advanced");
 
-    expect(byId("question-screen").hidden).toBe(false);
-    expect(byId("progress").textContent).toContain("Advanced");
-    expect(document.activeElement).toBe(byId("question"));
-    expect(byId("question").querySelector("code")?.textContent).toMatch(/^5/u);
+    expect(elementById("question-screen").hidden).toBe(false);
+    expect(elementById("progress").textContent).toContain("Advanced");
+    expect(document.activeElement).toBe(elementById("question"));
+    expect(elementById("question").querySelector("code")?.textContent).toMatch(
+      /^5/u,
+    );
     expect(stage.update).toHaveBeenLastCalledWith(50, "reset");
   });
 });
@@ -93,11 +88,11 @@ describe("answering", () => {
 
     clickAnswer("right");
 
-    expect(sound.whip).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenCalledExactlyOnceWith("correct");
     expect(stage.update).toHaveBeenLastCalledWith(40, "correct");
     expect({
-      threat: byId("threat-meter").getAttribute("aria-valuenow"),
-      health: byId("health-meter").getAttribute("aria-valuenow"),
+      threat: elementById("threat-meter").getAttribute("aria-valuenow"),
+      health: elementById("health-meter").getAttribute("aria-valuenow"),
     }).toStrictEqual({ threat: "40", health: "60" });
   });
 
@@ -108,16 +103,16 @@ describe("answering", () => {
     clickAnswer("right");
 
     expect({
-      verdict: byId("verdict").textContent.startsWith("Correct!"),
-      explanation: byId("explanation").textContent,
-      announced: byId("announcer").textContent.endsWith("It is 0."),
+      verdict: elementById("verdict").textContent.startsWith("Correct!"),
+      explanation: elementById("explanation").textContent,
+      announced: elementById("announcer").textContent.endsWith("It is 0."),
     }).toStrictEqual({
       verdict: true,
       explanation: "It is 0.",
       announced: true,
     });
     expect(answers().every((button) => button.disabled)).toBe(true);
-    expect(document.activeElement).toBe(byId("next-button"));
+    expect(document.activeElement).toBe(elementById("next-button"));
   });
 
   test("a wrong answer lets the snake lunge and shows the right answer", () => {
@@ -126,7 +121,7 @@ describe("answering", () => {
 
     clickAnswer("wrong 2");
 
-    expect(sound.hiss).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenCalledExactlyOnceWith("wrong");
     expect(stage.update).toHaveBeenLastCalledWith(60, "wrong");
     expect(document.querySelector(".is-wrong")?.textContent).toContain(
       "wrong 2",
@@ -142,23 +137,23 @@ describe("answering", () => {
     press("1", { ctrlKey: true });
     press("x");
 
-    expect(sound.whip).not.toHaveBeenCalled();
+    expect(sound.play).not.toHaveBeenCalled();
 
     press("1");
 
-    expect(sound.whip).toHaveBeenCalledOnce();
+    expect(sound.play).toHaveBeenCalledExactlyOnceWith("correct");
   });
 
   test("number keys do nothing while focus is elsewhere", () => {
     const { sound } = setup();
     press("1");
     start();
-    byId("mute-toggle").focus();
+    elementById("mute-toggle").focus();
 
     press("1");
 
-    expect(sound.whip).not.toHaveBeenCalled();
-    expect(byId("feedback").hidden).toBe(true);
+    expect(sound.play).not.toHaveBeenCalled();
+    expect(elementById("feedback").hidden).toBe(true);
   });
 
   test("names the right answer after a miss, not just by colour", () => {
@@ -168,11 +163,13 @@ describe("answering", () => {
     clickAnswer("wrong 2");
 
     expect({
-      reveal: byId("right-answer").textContent,
-      revealShown: byId("right-answer").hidden,
+      reveal: elementById("right-answer").textContent,
+      revealShown: elementById("right-answer").hidden,
       right: document.querySelector(".is-correct")?.textContent,
       wrong: document.querySelector(".is-wrong")?.textContent,
-      announced: byId("announcer").textContent.includes("Right answer: right"),
+      announced: elementById("announcer").textContent.includes(
+        "Right answer: right",
+      ),
     }).toStrictEqual({
       reveal: "Right answer: right",
       revealShown: false,
@@ -188,7 +185,7 @@ describe("answering", () => {
 
     clickAnswer("right");
 
-    expect(byId("right-answer").hidden).toBe(true);
+    expect(elementById("right-answer").hidden).toBe(true);
   });
 
   test("moves on to the next question", () => {
@@ -198,8 +195,10 @@ describe("answering", () => {
 
     continueGame();
 
-    expect(byId("progress").textContent).toBe("Beginner · Q2 · correct: 1");
-    expect(byId("feedback").hidden).toBe(true);
+    expect(elementById("progress").textContent).toBe(
+      "Beginner · Q2 · correct: 1",
+    );
+    expect(elementById("feedback").hidden).toBe(true);
     expect(answers().some((button) => button.disabled)).toBe(false);
   });
 });
@@ -207,7 +206,7 @@ describe("answering", () => {
 describe("sound toggle", () => {
   test("shows the speaker icon that matches the setting", () => {
     setup();
-    const mute = byId("mute-toggle");
+    const mute = elementById("mute-toggle");
     const iconPath = () => mute.querySelector("path")?.getAttribute("d");
     const soundOn = iconPath();
 
@@ -219,7 +218,7 @@ describe("sound toggle", () => {
 
   test("mutes and unmutes, remembering the choice", () => {
     const { sound, onMuteChange } = setup();
-    const mute = byId("mute-toggle");
+    const mute = elementById("mute-toggle");
 
     mute.click();
 

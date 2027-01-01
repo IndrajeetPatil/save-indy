@@ -1,9 +1,8 @@
 import { expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 
+import type { Level } from "../src/config.ts";
 import { QUESTIONS } from "../src/questions.ts";
-
-type Level = "Beginner" | "Intermediate" | "Advanced";
 
 /** Questions as the page shows them: backtick code spans become plain text. */
 const CORRECT_BY_PROMPT = new Map(
@@ -21,7 +20,7 @@ const CORRECT_BY_PROMPT = new Map(
  */
 async function startGame(
   page: Page,
-  level: Level = "Beginner",
+  level: Capitalize<Level> = "Beginner",
 ): Promise<string[]> {
   const errors: string[] = [];
   page.on("console", (message) => {

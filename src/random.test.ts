@@ -11,7 +11,7 @@ describe(shuffle, () => {
   test("keeps every item and leaves the input untouched", () => {
     const items = [1, 2, 3, 4, 5];
 
-    const result = shuffle(items);
+    const result = shuffle(items, Math.random);
 
     expect(result.toSorted((first, second) => first - second)).toStrictEqual(
       items,

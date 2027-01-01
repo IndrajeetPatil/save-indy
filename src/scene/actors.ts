@@ -1,7 +1,6 @@
 import {
   COLOURS,
   EXPLORER_BODY,
-  PALETTE,
   SNAKE_BAND,
   SNAKE_HEAD,
   SNAKE_SEGMENT,
@@ -48,30 +47,13 @@ const SEGMENT_SPACING = 2;
 const SNAKE_HEAD_WIDTH = SNAKE_HEAD[0].length;
 
 interface Sprites {
-  readonly body: HTMLCanvasElement;
+  /** The explorer with his arms in place, for each standing pose. */
+  readonly figures: Readonly<Record<StandingPose, HTMLCanvasElement>>;
   readonly head: HTMLCanvasElement;
   readonly segment: HTMLCanvasElement;
   readonly band: HTMLCanvasElement;
   readonly tail: HTMLCanvasElement;
   readonly star: HTMLCanvasElement;
-  /** Scratch canvas for composing the explorer before tinting or rotating. */
-  readonly figure: HTMLCanvasElement;
-}
-
-/**
- * Paint every sprite once.
- * @returns Canvases for each sprite.
- */
-function paintSprites(): Sprites {
-  return {
-    body: paintSprite(EXPLORER_BODY, PALETTE),
-    head: paintSprite(SNAKE_HEAD, PALETTE),
-    segment: paintSprite(SNAKE_SEGMENT, PALETTE),
-    band: paintSprite(SNAKE_BAND, PALETTE),
-    tail: paintSprite(SNAKE_TAIL, PALETTE),
-    star: paintSprite(STAR, PALETTE),
-    figure: makeCanvas(EXPLORER_WIDTH + MARGIN * 2, EXPLORER_HEIGHT + MARGIN),
-  };
 }
 
 function drawArm(context: CanvasRenderingContext2D, from: Point, to: Point) {
@@ -91,22 +73,44 @@ function tintRed(context: CanvasRenderingContext2D, canvas: HTMLCanvasElement) {
   context.globalCompositeOperation = "source-over";
 }
 
-function composeFigure(sprites: Sprites, pose: StandingPose) {
-  const { figure } = sprites;
+function composeFigure(body: HTMLCanvasElement, pose: StandingPose) {
+  const figure = makeCanvas(
+    EXPLORER_WIDTH + MARGIN * 2,
+    EXPLORER_HEIGHT + MARGIN,
+  );
   const context = context2d(figure);
-  context.clearRect(0, 0, figure.width, figure.height);
-  context.drawImage(sprites.body, MARGIN, MARGIN);
-  const shift = (point: Point) => ({
-    x: point.x + MARGIN,
-    y: point.y + MARGIN,
-  });
+  context.save();
+  context.translate(MARGIN, MARGIN);
+  context.drawImage(body, 0, 0);
   const [leftHand, rightHand] = HANDS[pose];
-  drawArm(context, shift(SHOULDERS[0]), shift(leftHand));
-  drawArm(context, shift(SHOULDERS[1]), shift(rightHand));
+  drawArm(context, SHOULDERS[0], leftHand);
+  drawArm(context, SHOULDERS[1], rightHand);
+  context.restore();
   if (pose === "hurt") {
     tintRed(context, figure);
   }
   return figure;
+}
+
+/**
+ * Paint every sprite once.
+ * @returns Canvases for each sprite.
+ */
+function paintSprites(): Sprites {
+  const body = paintSprite(EXPLORER_BODY);
+  return {
+    figures: {
+      idle: composeFigure(body, "idle"),
+      whip: composeFigure(body, "whip"),
+      hurt: composeFigure(body, "hurt"),
+      cheer: composeFigure(body, "cheer"),
+    },
+    head: paintSprite(SNAKE_HEAD),
+    segment: paintSprite(SNAKE_SEGMENT),
+    band: paintSprite(SNAKE_BAND),
+    tail: paintSprite(SNAKE_TAIL),
+    star: paintSprite(STAR),
+  };
 }
 
 /**
@@ -154,15 +158,17 @@ function drawExplorer(
 ): void {
   const { pose, position, time } = actor;
   if (pose !== "fainted") {
-    const figure = composeFigure(sprites, pose);
-    context.drawImage(figure, position.x - MARGIN, position.y - MARGIN);
+    context.drawImage(
+      sprites.figures[pose],
+      position.x - MARGIN,
+      position.y - MARGIN,
+    );
     return;
   }
-  const figure = composeFigure(sprites, "idle");
   context.save();
   context.translate(position.x - 6, position.y + EXPLORER_HEIGHT + MARGIN);
   context.rotate(-Math.PI / 2);
-  context.drawImage(figure, 0, 0);
+  context.drawImage(sprites.figures.idle, 0, 0);
   context.restore();
   drawStars(context, sprites.star, {
     centre: { x: position.x - 1, y: position.y + 13 },
