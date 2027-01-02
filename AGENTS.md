@@ -41,6 +41,15 @@ array expanded when its last item has a trailing comma; Oxfmt skips TOML. ryl
 (`.ryl.toml`) forbids YAML flow sequences and mappings such as `[main]`; both
 run as prek hooks.
 
+### Fast feedback loop
+
+While iterating on TypeScript changes, run `vp install` if dependencies change,
+`vp check --fix` to apply formatting and safe lint fixes, `vp run <script>` (or
+`vpr <script>`) for package tasks, and `vp test run --since-last-run` (or
+`vp test run` when selection is uncertain or empty) to verify affected tests
+quickly. Use `--last-failed` only to retry known failures, never after a new
+edit. Run `vp run qa` (or all CI gates) before opening or pushing a PR.
+
 ## Prompts
 
 Reusable task prompts live in `.github/prompts/`: `address-issues` checks and
