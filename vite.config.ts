@@ -139,7 +139,9 @@ export default defineConfig({
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {
-    reporters: isCI ? ["dot", "github-actions"] : ["default"],
+    // Only override reporters in CI so Vitest keeps its automatic `agent`
+    // reporter when a coding agent runs tests locally.
+    ...(isCI ? { reporters: ["dot", "github-actions"] } : {}),
     // Tests run in real Chromium, so canvas, Web Audio, and storage behave as
     // they do for players instead of through jsdom stand-ins.
     browser: {
@@ -148,8 +150,12 @@ export default defineConfig({
       headless: true,
       instances: [{ browser: "chromium" }],
     },
-    // Run test files sequentially in the browser page so concurrent iframe
-    // initializations cannot contend for resources or time out in CI.
+    // `vitest doctor` measured `isolate: false` ~19% faster (~28% with
+    // coverage); tests replace `document.body` or use detached elements, clear
+    // `localStorage`, and reset spies/stubs via `restoreMocks` and
+    // `unstubGlobals`. Run files sequentially so concurrent iframe setup
+    // cannot contend for resources or time out in CI.
+    isolate: false,
     fileParallelism: false,
     include: ["src/**/*.test.ts"],
     coverage: {
